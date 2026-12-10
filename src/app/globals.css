@@ -297,13 +297,6 @@
   display: block;
 }
 
-/* Full-viewport placeholder pages (e.g. /writing) center their content via
-   flex-1 and don't need the footer's standard top gap: dropping it lets the
-   nav + content + footer fit within the viewport without vertical scroll. */
-body:has([data-fit-viewport]) footer {
-  margin-top: 0;
-}
-
 /* ── Scroll reveals ───────────────────────────────────────────────
    The hidden start state applies only under html.js, which the pre-paint
    script in layout.tsx sets, so content stays visible without JavaScript.

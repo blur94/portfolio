@@ -7,6 +7,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-10: Nav, footer and closing CTA (phase 3)
+
+- Rebuilt `Nav` after the Eleven Energy site. At the top of the page it is a quiet bar as wide as the page container. After 24px of scroll it condenses into a centred glass capsule exactly as wide as the content, and stays stuck to the top. A sentinel IntersectionObserver drives the change, and the header keeps a fixed height so nothing shifts. The transition is off under `prefers-reduced-motion`.
+- The active page carries `aria-current="page"` and a lime dot (`bg-primary`, so it stays visible in light mode). On mobile the wordmark stays on one line in the 375px capsule, and the menu sheet marks the active page the same way.
+- Fixed keyboard focus outlines on nav and footer links, the theme toggle and the menu button. Tailwind v4's `outline-none` had left them at `outline-style: none`. They are now near-black in light mode and lime in dark.
+- Fixed the nav not sticking: the layout wrapper used `overflow-x-hidden`, which made it the scroll container. It now uses `overflow-x-clip`.
+- "View selected work" shows in the nav from 1024px. Below that the capsule has no room for it, and the Work link goes to the same page; the mobile sheet still has it.
+- Rebuilt `Footer` as a rounded sheet under the CTA: logo and descriptor, a Pages column, an Elsewhere column with social icons, and the credit row.
+- `CTASection` now closes About and Writing as well. Contact has none, because the CTA points at its own form.
+
 ### 2026-12-09: Home and Works polish (phase 1)
 
 - Added fluid section headings, size-scaled tracking and motion tokens to `DESIGN.md`, with a summary in `STYLE.md`.

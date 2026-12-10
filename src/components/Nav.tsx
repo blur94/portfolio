@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sun, Moon, ArrowUpRight, Menu } from "lucide-react";
@@ -16,6 +16,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Work", href: "/works" },
@@ -24,9 +25,31 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+const focusRing =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--text-primary) dark:focus-visible:outline-(--accent-primary)";
+
+/**
+ * Nav: a quiet bar at the top of the page, as wide as the page container, that condenses
+ * into a centred glass capsule exactly as wide as the content once the page scrolls. The
+ * header keeps a fixed height, so the change never shifts the layout, and a sentinel
+ * observer (not a scroll listener) drives it.
+ */
 export function Nav() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [condensed, setCondensed] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setCondensed(!entry.isIntersecting);
+    });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -49,210 +72,172 @@ export function Nav() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  return (
-    <header
-      className="sticky top-0 z-50 border-b"
-      style={{
-        backgroundColor: "var(--bg-nav, var(--background))",
-        borderColor: "var(--border)",
-      }}
+  const themeToggle = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label="Toggle color theme"
+      className={cn(
+        "theme-toggle flex size-9 shrink-0 items-center justify-center rounded-full border border-(--border-faint) text-(--text-muted) transition-colors duration-(--motion-fast) hover:text-(--text-primary)",
+        focusRing,
+      )}
     >
-      <div
-        className="mx-auto flex h-18 items-center justify-between px-6 md:px-12"
-        style={{
-          maxWidth: "var(--container-max, 1440px)",
-        }}
-      >
-        {/* Left: wordmark */}
-        <div className="flex flex-1 items-center">
-          <Logo asLink iconClassName="h-10 w-10" />
-        </div>
+      <Sun className="theme-toggle__sun" size={16} aria-hidden="true" />
+      <Moon className="theme-toggle__moon" size={16} aria-hidden="true" />
+    </button>
+  );
 
-        {/* Center: nav links */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          {navLinks.map((link) => {
-            const active = isActive(link.href);
-            return (
-              <div key={link.label} className="relative">
+  return (
+    <>
+      {/* Sentinel: while this 24px (h-6) band is on screen the nav stays a full-width bar. */}
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-6 w-px"
+      />
+
+      <header
+        data-condensed={condensed ? "" : undefined}
+        className="group/nav sticky top-0 z-50 h-18 px-0 md:h-20"
+      >
+        <div
+          className={cn(
+            "mx-auto flex h-18 w-full max-w-(--container-max) items-center justify-between border border-transparent bg-(--bg-page) px-6 md:h-20 md:px-10",
+            "transition-[max-width,height,margin,padding,border-radius,background-color,border-color,box-shadow] duration-500 ease-(--ease-out) motion-reduce:transition-none",
+            "group-data-condensed/nav:mt-2 group-data-condensed/nav:h-14 group-data-condensed/nav:max-w-[calc(min(var(--container-max),100%)-3rem)] group-data-condensed/nav:rounded-full group-data-condensed/nav:border-(--border-faint) group-data-condensed/nav:bg-(--bg-nav)/75 group-data-condensed/nav:pr-2 group-data-condensed/nav:pl-5 group-data-condensed/nav:shadow-[0_12px_32px_-16px_rgb(0_0_0/0.5)] group-data-condensed/nav:backdrop-blur-xl group-data-condensed/nav:backdrop-saturate-150",
+            "md:group-data-condensed/nav:mt-3 md:group-data-condensed/nav:max-w-[calc(min(var(--container-max),100%)-5rem)] md:group-data-condensed/nav:pl-6",
+          )}
+        >
+          {/* Left: wordmark */}
+          <div className="flex flex-1 items-center">
+            <Logo asLink className="whitespace-nowrap" iconClassName="h-8 w-8" />
+          </div>
+
+          {/* Center: nav links */}
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
                 <Link
+                  key={link.label}
                   href={link.href}
-                  className="flex min-h-11 items-center px-4 text-xl transition-colors"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontWeight: 500,
-                    letterSpacing: "-0.02em",
-                    color: active
-                      ? "var(--text-primary, var(--foreground))"
-                      : "var(--text-muted, var(--muted-foreground))",
-                  }}
                   aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative flex h-10 items-center rounded-full px-3.5 font-heading text-[15px] font-medium tracking-[-0.01em] transition-colors duration-(--motion-fast) lg:px-4",
+                    "hover:bg-(--bg-surface)/60 hover:text-(--text-primary)",
+                    active ? "text-(--text-primary)" : "text-(--text-muted)",
+                    focusRing,
+                  )}
                 >
                   {link.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary"
+                    />
+                  )}
                 </Link>
-                {/* Active 2px lime underline below nav bar */}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 right-0 h-0.5"
-                    style={{
-                      bottom: -16,
-                      backgroundColor: "var(--accent-primary, var(--primary))",
-                    }}
-                  />
-                )}
-              </div>
-            );
-          })}
-        </nav>
+              );
+            })}
+          </nav>
 
-        {/* Right: theme toggle + CTA */}
-        <div className="flex flex-1 items-center justify-end gap-3">
-          <VersionSwitcher />
+          {/* Right: version, theme toggle, CTA */}
+          <div className="flex flex-1 items-center justify-end gap-2 md:gap-2.5">
+            <VersionSwitcher />
 
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle color theme"
-            className="theme-toggle flex size-9 items-center justify-center rounded-full border transition-colors hover:opacity-80"
-            style={{
-              backgroundColor: "transparent",
-              borderColor: "var(--border)",
-              color: "var(--text-muted, var(--muted-foreground))",
-            }}
-          >
-            <Sun className="theme-toggle__sun" size={16} aria-hidden="true" />
-            <Moon className="theme-toggle__moon" size={16} aria-hidden="true" />
-          </button>
+            {themeToggle}
 
-          <Button
-            render={<Link href="/works" />}
-            nativeButton={false}
-            className="hidden items-center gap-1.5 md:inline-flex"
-            style={{ height: 40, paddingInline: 18, fontSize: 14 }}
-          >
-            View selected work
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </Button>
-
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="flex border md:hidden"
-                  aria-label="Open navigation menu"
-                  style={{
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary, var(--foreground))",
-                  }}
-                />
-              }
+            <Button
+              render={<Link href="/works" />}
+              nativeButton={false}
+              variant="arrow"
+              className="hidden h-10 gap-2.5 pr-1 pl-4 text-sm lg:inline-flex [&_[data-slot=button-arrow]]:size-8"
             >
-              <Menu size={18} aria-hidden="true" />
-            </SheetTrigger>
+              View selected work
+            </Button>
 
-            <SheetContent
-              side="right"
-              className="w-[min(88vw,360px)] border-l px-6 pb-6 pt-5"
-              style={{
-                backgroundColor: "var(--bg-nav, var(--background))",
-                borderColor: "var(--border)",
-              }}
-            >
-              <SheetHeader className="px-0 pb-6 pt-0">
-                <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-                <SheetDescription className="sr-only">
-                  Main navigation links and display controls.
-                </SheetDescription>
-                <Logo />
-              </SheetHeader>
-
-              <nav className="flex flex-col gap-2" aria-label="Mobile primary">
-                {navLinks.map((link) => {
-                  const active = isActive(link.href);
-
-                  return (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex min-h-12 items-center justify-between rounded-2xl border px-4 text-lg transition-colors"
-                      style={{
-                        backgroundColor: active
-                          ? "var(--accent-primary, var(--primary))"
-                          : "transparent",
-                        borderColor: active
-                          ? "var(--accent-primary, var(--primary))"
-                          : "var(--border)",
-                        color: active
-                          ? "var(--text-on-accent, var(--primary-foreground))"
-                          : "var(--text-primary, var(--foreground))",
-                        fontFamily: "var(--font-heading)",
-                        fontWeight: 500,
-                      }}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      {link.label}
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div
-                className="mt-6 flex items-center justify-between rounded-2xl border px-4 py-3"
-                style={{
-                  borderColor: "var(--border)",
-                  color: "var(--text-primary, var(--foreground))",
-                }}
-              >
-                <span
-                  className="text-sm"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontWeight: 500,
-                  }}
-                >
-                  Theme
-                </span>
-                <button
-                  onClick={toggleTheme}
-                  aria-label="Toggle color theme"
-                  className="theme-toggle flex size-9 items-center justify-center rounded-full border transition-colors hover:opacity-80"
-                  style={{
-                    backgroundColor: "transparent",
-                    borderColor: "var(--border)",
-                    color: "var(--text-muted, var(--muted-foreground))",
-                  }}
-                >
-                  <Sun
-                    className="theme-toggle__sun"
-                    size={16}
-                    aria-hidden="true"
-                  />
-                  <Moon
-                    className="theme-toggle__moon"
-                    size={16}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-
-              <Button
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger
                 render={
-                  <Link href="/works" onClick={() => setMobileOpen(false)} />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className={cn(
+                      "flex rounded-full border border-(--border-faint) text-(--text-primary) focus-visible:border-(--border-faint) focus-visible:ring-0 md:hidden",
+                      focusRing,
+                    )}
+                    aria-label="Open navigation menu"
+                  />
                 }
-                nativeButton={false}
-                className="mt-4 w-full items-center gap-1.5"
-                style={{ height: 48, fontSize: 14 }}
               >
-                View selected work
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </Button>
-            </SheetContent>
-          </Sheet>
+                <Menu size={18} aria-hidden="true" />
+              </SheetTrigger>
+
+              <SheetContent
+                side="right"
+                className="w-[min(88vw,360px)] border-l border-(--border-faint) bg-(--bg-nav) px-6 pt-5 pb-6"
+              >
+                <SheetHeader className="px-0 pt-0 pb-6">
+                  <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+                  <SheetDescription className="sr-only">
+                    Main navigation links and display controls.
+                  </SheetDescription>
+                  <Logo />
+                </SheetHeader>
+
+                <nav className="flex flex-col gap-2" aria-label="Mobile primary">
+                  {navLinks.map((link) => {
+                    const active = isActive(link.href);
+
+                    return (
+                      <Link
+                        key={link.label}
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex min-h-12 items-center justify-between rounded-2xl border px-4 font-heading text-lg font-medium tracking-[-0.02em] transition-colors duration-(--motion-fast) hover:bg-(--bg-surface)/60",
+                          active
+                            ? "border-(--border-default) text-(--text-primary)"
+                            : "border-(--border-faint) text-(--text-secondary)",
+                          focusRing,
+                        )}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          {link.label}
+                          {active && (
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 rounded-full bg-primary"
+                            />
+                          )}
+                        </span>
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                <div className="mt-6 flex items-center justify-between rounded-2xl border border-(--border-faint) px-4 py-3 text-(--text-primary)">
+                  <span className="font-heading text-sm font-medium">Theme</span>
+                  {themeToggle}
+                </div>
+
+                <Button
+                  render={
+                    <Link href="/works" onClick={() => setMobileOpen(false)} />
+                  }
+                  nativeButton={false}
+                  variant="arrow"
+                  className="mt-4 w-full justify-between"
+                >
+                  View selected work
+                </Button>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

@@ -231,6 +231,24 @@ Only durable decisions belong here. Always record _why_ — not just what.
 
 ---
 
+### CTASection Renders Per Page, Not in the Layout
+
+**Date:** 2026-12-10
+**Decision:** Each page renders `CTASection` itself, as the last element before the footer: Home, `/works`, About, Writing and the case-study page. Contact does not, because the CTA links to the contact form on that same page.
+**Reason:** The layout cannot leave Contact out without reading the pathname, which would mean a client component or a route group. Per-page instances stay server components and let a page drop or change its CTA.
+**Implications:** A new page adds `<CTASection />` at its end. The footer has no top margin, so it sits directly under the CTA.
+
+---
+
+### Nav Condenses Through a Sentinel Observer
+
+**Date:** 2026-12-10
+**Decision:** The nav is a bar at the top of the page, as wide as the page container (`--container-max`), so its contents line up with the page content. The capsule is exactly as wide as the content (container width less the 24px / 40px gutters). Once a 24px sentinel at the top of the document leaves the viewport, an IntersectionObserver sets `data-condensed` on the header and the bar turns into a centred glass capsule. The header keeps a fixed height in both states.
+**Reason:** An observer fires only when the threshold is crossed, so the nav does no work on each scroll event. A fixed header height means the change never shifts the page.
+**Implications:** Capsule styles are `group-data-condensed/nav:` variants in `Nav.tsx`. The active page is marked with a lime dot, and lime appears in the nav only for that state and the CTA.
+
+---
+
 <!-- ═══════════════════════════════════════════════════════════════
      MULTI-AGENT ORG UPGRADE
      Frozen routing rules for the multi-agent org. HR must apply them

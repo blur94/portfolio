@@ -1,6 +1,7 @@
 import { Temporal } from "temporal-polyfill";
 import Link from "next/link";
 
+import { Container } from "@/components/Container";
 import { Logo } from "@/components/Logo";
 
 const navLinks = [
@@ -73,104 +74,82 @@ const socialLinks = [
   },
 ];
 
+const columnHeading =
+  "mb-5 font-heading text-xs font-semibold tracking-[0.08em] text-(--text-muted) uppercase";
+
+const footerLink =
+  "inline-flex min-h-9 items-center gap-2.5 rounded-sm font-heading text-base font-medium tracking-[-0.02em] text-(--text-secondary) transition-colors duration-(--motion-fast) hover:text-(--text-primary) outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--text-primary) dark:focus-visible:outline-(--accent-primary)";
+
+/**
+ * Footer: a rounded sheet (top corners only) that sits directly under CTASection.
+ * Logo and descriptor, a page column, a socials column, and the copyright row.
+ */
 export function Footer() {
   const year = Temporal.Now.plainDateISO().year;
 
   return (
-    <footer
-      className="mt-30 border-t"
-      style={{
-        backgroundColor: "var(--bg-nav)",
-        borderColor: "var(--border-faint)",
-      }}
-    >
-      <div
-        className="mx-auto px-6 md:px-12"
-        style={{ maxWidth: "var(--container-max, 1440px)" }}
-      >
-        {/* 3-column: wordmark | nav links | social icons */}
-        <div className="grid grid-cols-1 gap-8 py-12 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-12 md:py-16 md:pb-8">
-          {/* Left: wordmark */}
-          <Logo asLink iconClassName="h-10 w-10" />
+    <footer className="rounded-t-[28px] border-t border-(--border-faint) bg-(--bg-nav) md:rounded-t-[40px]">
+      <Container className="pt-14 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 pb-14 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-12 md:pb-20">
+          {/* Logo and descriptor */}
+          <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-1">
+            <Logo asLink iconClassName="h-9 w-9" />
+            <p className="max-w-[40ch] font-body text-base leading-normal tracking-[-0.01em] text-(--text-muted)">
+              Senior Frontend Engineer building complex SaaS and fintech
+              applications with React, Next.js, and TypeScript.
+            </p>
+          </div>
 
-          {/* Center: nav links */}
-          <nav
-            className="flex flex-wrap items-center justify-start gap-x-6 gap-y-2 md:justify-center"
-            aria-label="Footer"
-          >
-            {navLinks.map((link) =>
-              link.href ? (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="text-base transition-colors hover:opacity-80"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontWeight: 500,
-                    letterSpacing: "-0.02em",
-                    color: "var(--text-muted, var(--muted-foreground))",
-                  }}
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <span
-                  key={link.label}
-                  className="cursor-not-allowed text-sm opacity-40"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontWeight: 500,
-                    letterSpacing: "-0.02em",
-                    color: "var(--text-muted, var(--muted-foreground))",
-                  }}
-                  title="Coming soon"
-                >
-                  {link.label}
-                </span>
-              ),
-            )}
+          {/* Pages */}
+          <nav aria-labelledby="footer-pages">
+            <h2 id="footer-pages" className={columnHeading}>
+              Pages
+            </h2>
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          {/* Right: social icons */}
-          <div
-            className="flex items-center justify-start gap-4 md:justify-end"
-            role="group"
-            aria-label="Social links"
-          >
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-                className="flex size-9.5 items-center justify-center rounded-full transition-opacity hover:opacity-70"
-                style={{
-                  backgroundColor: "var(--bg-icon)",
-                  color: "var(--misc-icon-stroke)",
-                }}
-              >
-                {link.icon}
-              </a>
-            ))}
+          {/* Socials */}
+          <div>
+            <h2 id="footer-socials" className={columnHeading}>
+              Elsewhere
+            </h2>
+            <ul className="flex flex-col gap-1" aria-labelledby="footer-socials">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={footerLink}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex size-7 items-center justify-center rounded-full bg-(--bg-icon) text-(--misc-icon-stroke) [&_svg]:size-3.5"
+                    >
+                      {link.icon}
+                    </span>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div
-          className="flex flex-col items-start justify-between gap-2 border-t py-5 text-sm sm:flex-row sm:items-center"
-          style={{
-            borderColor: "var(--border-faint)",
-            color: "var(--text-muted, var(--muted-foreground))",
-            fontFamily: "var(--font-body)",
-            fontWeight: 500,
-            letterSpacing: "-0.02em",
-          }}
-        >
+        {/* Bottom row */}
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-(--border-faint) py-6 font-body text-sm font-medium tracking-[-0.01em] text-(--text-muted) sm:flex-row sm:items-center">
           <span>Designed with ❤️ &amp; Coffee</span>
           <span>© {year} Gilead Odo</span>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

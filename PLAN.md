@@ -36,7 +36,8 @@ Keep this lean. Remove completed work. Focus on active execution only.
 
 Branch `feat/eleven-inspired-polish`. Phase 1 (Home and Works) is implemented and not yet committed or reviewed by the owner.
 
-- Next phases: Nav, Footer, case-study pages, About and Contact. `CTASection` is meant to sit above the footer on every page, but only Home and Works use it so far.
+- Phase 3 (Nav capsule, Footer sheet, `CTASection` on every page but Contact) is implemented and not yet reviewed by the owner.
+- Next phases: case-study pages, About and Contact.
 - Re-export padded project covers full-bleed, then delete their `coverCrop` entries.
 
 ---

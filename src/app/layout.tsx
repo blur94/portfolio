@@ -124,7 +124,7 @@ export default function RootLayout({
             backgroundSize: "128px 128px",
           }}
         />
-        <div className="flex min-h-screen flex-col overflow-x-hidden">
+        <div className="flex min-h-screen flex-col overflow-x-clip">
           <Nav />
           <main className="flex min-h-0 flex-1 flex-col">{children}</main>
           <Footer />
