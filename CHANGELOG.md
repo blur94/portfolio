@@ -7,6 +7,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-10: About page (phase 4)
+
+- Reworked `src/app/about/page.tsx` to match Home and the case-study pages. The masthead (Kicker, serif `h1`, lede) is left-aligned in a `Container`, with the lede capped at 60ch instead of centred under a left-aligned heading, and uses the same CSS-only entrance.
+- "What I work on", "How I work" and "How I think about the work" are label-left ruled sections: a hairline rule, the Visby `h2` in a sticky left column on desktop, and the text on the right, with no grey boxes. Each section's first paragraph is a larger lead. The lead of the last section is the page's single `ScrollStatement`.
+- Experience has its kicker and heading in a sticky left column, with ruled rows on the right: period, role (`h3`), organisation, relationship and bullets. The period sits beside the role from 1280px and above it below that. A new `ExperienceTimeline` marks the row crossing 40% of the viewport, and that row (or the hovered one) gets a full-width top rule and a full-strength period. Without JavaScript every row shows at full strength.
+- `Reveal` and `WordRise` run on section entry. Removed `dangerouslySetInnerHTML` (the strings have no markup) and moved small Visby text to the size-scaled tracking in `DESIGN.md`. No wording, date or label changed.
+
 ### 2026-12-10: Nav, footer and closing CTA (phase 3)
 
 - Rebuilt `Nav` after the Eleven Energy site. At the top of the page it is a quiet bar as wide as the page container. After 24px of scroll it condenses into a centred glass capsule exactly as wide as the content, and stays stuck to the top. A sentinel IntersectionObserver drives the change, and the header keeps a fixed height so nothing shifts. The transition is off under `prefers-reduced-motion`.
@@ -39,6 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Re-exported the Qatapolt, Helium ID, re:current, Workstat and Reunitar covers full-bleed at 2880x1800, alongside FarmGrow, RAIA and Veriv Africa, and removed their `coverCrop` entries. Only Prune keeps its padded cover and crop.
 - Renamed the Paystat entry to Workstat in `src/lib/works.ts`: title, client, slug (now `/works/workstat`) and cover path. Moved the cover to `public/projects/workstat/`, changed `liveUrl` to `https://workstat.app` with `liveUrlGated: true` (sign-up required, so the project page shows "Login required"), and updated the About page and `docs/content-inventory.md` to match.
 - Added a permanent redirect from `/works/paystat` to `/works/workstat` in `next.config.js`, so old links to the case study keep working.
+- Added `ScrollStatement`, a paragraph whose words brighten in turn as it scrolls through view (GSAP ScrollTrigger, adapted from React Bits' Scroll Reveal). Home uses it for the first About paragraph. The text is full strength without JavaScript and under reduced motion.
 
 ### 2026-11-04: RAIA dates
 

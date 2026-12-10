@@ -12,6 +12,7 @@ import { CTASection } from "@/components/CTASection";
 import { Kicker } from "@/components/Kicker";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
+import { ScrollStatement } from "@/components/ScrollStatement";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StaggeredGrid } from "@/components/StaggeredGrid";
 import { sharedOpenGraph } from "@/lib/site";
@@ -150,13 +151,13 @@ export default function Home() {
 
           <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-20">
             {/* Left: copy */}
-            <Reveal>
-              <p className="mb-5 max-w-[60ch] text-lg leading-[1.55] tracking-[-0.02em] text-(--text-secondary) md:text-[22px]">
-                Most of my work is turning a process someone already does in
-                spreadsheets into a screen they can work from. That usually means
-                admin dashboards, payment permissions, and booking and identity
-                workflows.
-              </p>
+            <div>
+              <ScrollStatement
+                className="mb-5 max-w-[60ch] text-lg leading-[1.55] tracking-[-0.02em] text-(--text-secondary) md:text-[22px]"
+                text="Most of my work is turning a process someone already does in spreadsheets into a screen they can work from. That usually means admin dashboards, payment permissions, and booking and identity workflows."
+              />
+
+              <Reveal>
 
               <p className="mb-8 max-w-[60ch] text-lg leading-[1.55] tracking-[-0.02em] text-(--text-muted) md:text-[22px]">
                 I use a small type system and two or three colours, and I leave
@@ -172,7 +173,8 @@ export default function Home() {
                 Read more about me
                 <ArrowRight size={18} aria-hidden="true" />
               </Button>
-            </Reveal>
+              </Reveal>
+            </div>
 
             {/* Right: a recent build */}
             <Reveal delay={80}>
