@@ -76,7 +76,6 @@ export async function sendContactEmail(
         email: values.email,
         company: values.company || undefined,
         topic,
-        subject,
         message: values.message,
       }),
     });

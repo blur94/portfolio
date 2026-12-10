@@ -44,7 +44,7 @@ export async function POST(req: Request) {
       from: "Gilead Odo <info@mail.gileadodo.com>",
       replyTo: email,
       subject: subject,
-      react: ContactFormNotification({ name, email, subject, message }),
+      react: ContactFormNotification({ name, email, message }),
     });
 
     if (error) {
