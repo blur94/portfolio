@@ -82,3 +82,35 @@ trim?: { x: number; y: number; width: number; height: number };
 **Rules:**
 - The rectangle is the mock's opaque area (alpha above 250), measured with sharp, not guessed. It keeps the browser bar or laptop frame; it only drops the empty canvas and shadow.
 - Delete `trim` when the file is re-exported full-bleed.
+
+---
+
+## Contact action payload
+
+**Defined in:** `src/app/contact/actions.ts` (`sendContactEmail`, `ContactActionState`) and `src/lib/contact-schema.ts`
+**Status:** materialized in code (TypeScript is the source of truth)
+
+```ts
+// Called as a form action (useActionState), so it works without JavaScript.
+sendContactEmail(prev: ContactActionState, formData: FormData): Promise<ContactActionState>;
+
+// FormData fields: name, company (may be empty), topic ("contract" | "role" | "other"), email, message
+
+type ContactActionState =
+  | { status: 'idle' }
+  | { status: 'success' }
+  | {
+      status: 'error';
+      message: string;
+      fieldErrors?: Partial<Record<ContactField, string>>; // only when input was invalid
+      values?: Partial<Record<ContactField, string>>;      // the submitted values
+    };
+```
+
+**Producer:** `sendContactEmail`, which validates with `contactSchema` on the server.
+**Consumer:** `src/components/ContactForm.tsx`.
+
+**Rules:**
+- Field names in the form must match `contactFields`. A new field goes in the schema, `contactFields`, the form and `ContactFormNotification` together.
+- `fieldErrors` set means the input was invalid: show it per field, not in the send-failure alert. No `fieldErrors` means the send itself failed.
+- Topic labels (`contactTopics`) must describe work the site already offers.

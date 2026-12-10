@@ -1,8 +1,12 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-import { AvailabilityCard } from "@/components/AvailabilityCard";
 import { ContactForm } from "@/components/ContactForm";
+import { Container } from "@/components/Container";
+import { Kicker } from "@/components/Kicker";
+import { Reveal } from "@/components/Reveal";
+import { WordRise } from "@/components/WordRise";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,68 +15,97 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const linkClass =
+  "underline decoration-(--border-default) underline-offset-[5px] transition-colors duration-(--motion-fast) hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--text-primary)";
+
+const details: { label: string; value: ReactNode }[] = [
+  { label: "Open to", value: "Remote contracts and senior frontend roles" },
+  {
+    label: "Email",
+    value: (
+      <a href="mailto:hello@gileadodo.com" className={linkClass}>
+        hello@gileadodo.com
+      </a>
+    ),
+  },
+  {
+    label: "Calendar",
+    value: (
+      <a
+        href="https://cal.com/gileadodo"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${linkClass} inline-flex items-center gap-1.5`}
+      >
+        cal.com/gileadodo
+        <ArrowUpRight aria-hidden="true" className="size-4 text-(--text-muted)" />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    ),
+  },
+  { label: "Timezone", value: "WAT · UTC+1" },
+];
+
 export default function ContactPage() {
   return (
     <>
-      <section
-        className="mx-auto px-6 py-24 md:px-12"
-        style={{ maxWidth: "var(--container-max)" }}
-      >
-        <div className="grid items-center gap-12 md:grid-cols-[60fr_40fr] md:gap-24">
-          <div>
-            <p
-              className="mb-4.5 flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.08em] before:inline-block before:h-px before:w-4.5 before:bg-current before:content-['']"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--text-muted)",
-              }}
-            >
-              Get in touch
-            </p>
-            <h1
-              className="mb-8 leading-[0.98] tracking-[-0.06em]"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(56px, 7vw, 96px)",
-                color: "var(--text-primary)",
-              }}
-            >
-              <span style={{ color: "var(--text-display-dim)" }}>
-                Let&rsquo;s{" "}
-              </span>
-              Talk.
-            </h1>
-            <p
-              className="mb-10 max-w-[60ch] text-[22px] leading-[1.4] tracking-[-0.03em]"
-              style={{ color: "var(--text-muted)" }}
-            >
-              Hiring for a senior frontend role, or need help on a React or
-              Next.js build? Tell me what you&apos;re working on and I&apos;ll
-              write back by email.
-            </p>
-            <a
-              href="#contact-form"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-base font-medium transition-colors hover:bg-(--accent-primary) hover:text-(--text-on-accent)"
-              style={{
-                backgroundColor: "var(--text-primary)",
-                color: "var(--bg-page)",
-                fontFamily: "var(--font-heading)",
-              }}
-            >
-              Send a message
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+      {/* Masthead: CSS-only entrance, so it never waits for hydration and shows without JS. */}
+      <section className="pt-16 pb-16 md:pt-20 md:pb-24">
+        <Container className="animate-in duration-700 ease-(--ease-out) fade-in slide-in-from-bottom-4 motion-reduce:animate-none">
+          <Kicker>Contact</Kicker>
+          <h1 className="mb-8 font-display text-[clamp(56px,7vw,96px)] leading-[0.98] tracking-[-0.06em] text-balance text-(--text-primary) italic">
+            <span className="text-(--text-display-dim)">Let&rsquo;s </span>talk.
+          </h1>
+          <p className="max-w-[60ch] text-lg leading-[1.45] tracking-[-0.02em] text-pretty text-(--text-secondary) md:text-[22px]">
+            Hiring for a senior frontend role, or need help on a React or Next.js build? Tell me what you&apos;re working
+            on and I&apos;ll write back by email.
+          </p>
+
+          <dl className="mt-12 max-w-3xl border-b border-(--border-faint) md:mt-16">
+            {details.map((row) => (
+              <div
+                key={row.label}
+                className="grid grid-cols-[minmax(0,1fr)] gap-1 border-t border-(--border-faint) py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-baseline sm:gap-8"
+              >
+                <dt className="font-heading text-xs font-semibold tracking-[0.08em] text-(--text-tertiary) uppercase">
+                  {row.label}
+                </dt>
+                <dd className="font-heading text-lg leading-snug font-medium tracking-[-0.02em] break-words text-(--text-primary)">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      <Container>
+        {/* #contact-form is linked from the CTA on other pages. */}
+        <section
+          id="contact-form"
+          aria-labelledby="contact-form-heading"
+          className="scroll-mt-24 border-t border-(--border-faint) py-16 md:py-24 md:pb-32"
+        >
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <Kicker>Write to me</Kicker>
+              <WordRise
+                id="contact-form-heading"
+                className="max-w-[16ch] font-heading text-[clamp(28px,2.6vw,40px)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-(--text-primary)"
+                segments={[{ text: "Send a message" }]}
+              />
+              <Reveal delay={80}>
+                <p className="mt-5 max-w-[36ch] text-base leading-[1.6] tracking-[-0.01em] text-pretty text-(--text-secondary)">
+                  Fill in the gaps in the sentence, then add a few lines about what you have in mind.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal className="min-w-0">
+              <ContactForm />
+            </Reveal>
           </div>
-
-          <AvailabilityCard />
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-4xl px-4 pb-30 md:px-10">
-        <div id="contact-form" className="scroll-mt-28">
-          <ContactForm />
-        </div>
-      </section>
+        </section>
+      </Container>
     </>
   );
 }

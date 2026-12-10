@@ -7,6 +7,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-10: Contact page (phase 5)
+
+- Reworked `src/app/contact/page.tsx` to match About: a left-aligned masthead (Kicker, serif `h1` "Let's talk.", lede) with the contact details below it as label-left ruled rows (Open to, Email, Calendar, Timezone). Removed `AvailabilityCard`, whose content moved into those rows, and its lime status dot.
+- The form section keeps the `#contact-form` anchor. Its heading sits in a sticky left column on desktop, and the form is on the right.
+- `ContactForm` is now a sentence: "Hi Gilead, I'm [name] from [company, optional]. I'd like to talk about [topic]. You can reach me at [email]." It is followed by a labelled message textarea with a hint, and an `arrow` submit button on its own row. Topics are contract work, a full-time role, or something else. Inline fields are native inputs and a native `<select>`, each with its own visually hidden label. They grow with their content through `field-sizing: content`, with a `size` fallback, and wrap inside the column at 375px.
+- Errors for the inline fields show under the sentence, in field order, inside a polite live region. Each one is tied to its field with `aria-describedby`. Submitting with errors moves focus to the first invalid field. After a send, focus moves to the "Message sent." heading, and "Write another message" returns it to the name field.
+- `sendContactEmail` now takes `FormData` and the form passes it as `action`, so the form works without JavaScript. Before, it fell back to a GET with the visitor's details in the URL. Invalid input returns per-field errors and the submitted values, so a page rendered without JavaScript shows them. The schema adds `company` (optional, up to 100 characters) and `topic`. Error messages now name their field. The email subject and template include the topic and company.
+- Fields show a 2px outline on keyboard focus, as well as the border change. Each field also sets `outline-solid`, because Tailwind v4's `outline-none` would otherwise cancel `focus-visible:outline-2`.
+
 ### 2026-12-10: Works index and Home film strip (phase 6)
 
 - `/works` shows the first three works (the same as Home's Selected Work) as cards, then the other eight as a ruled index in a new `WorksIndex`. Each row is one link: number (04–11), Visby title, descriptor, category and year, a Live dot, and an arrow that turns 45° and goes lime on hover or focus. With a fine pointer the cover fades in as a 128px thumbnail on hover or focus; on touch screens the thumbnail always shows. It is all CSS, so the list works without JavaScript.

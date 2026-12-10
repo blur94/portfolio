@@ -17,6 +17,8 @@ import { siteUrl } from "@/lib/site";
 interface ContactFormNotificationProps {
   name: string;
   email: string;
+  company?: string;
+  topic?: string;
   subject: string;
   message: string;
 }
@@ -24,6 +26,8 @@ interface ContactFormNotificationProps {
 const ContactFormNotification = ({
   name,
   email,
+  company,
+  topic,
   subject,
   message,
 }: ContactFormNotificationProps) => {
@@ -76,6 +80,16 @@ const ContactFormNotification = ({
                   {email}
                 </Link>
               </Text>
+              {company ? (
+                <Text className="text-brand-fg text-[14px] leading-6 m-0 mb-2">
+                  <span className="text-brand-muted">Company:</span> {company}
+                </Text>
+              ) : null}
+              {topic ? (
+                <Text className="text-brand-fg text-[14px] leading-6 m-0 mb-2">
+                  <span className="text-brand-muted">Topic:</span> {topic}
+                </Text>
+              ) : null}
               <Text className="text-brand-fg text-[14px] leading-6 m-0 mb-2">
                 <span className="text-brand-muted">Subject:</span> {subject}
               </Text>
@@ -147,7 +161,9 @@ const ContactFormNotification = ({
 ContactFormNotification.PreviewProps = {
   name: "Sarah Johnson",
   email: "sarah.johnson@example.com",
-  subject: "Collaboration Opportunity",
+  company: "Example Ltd",
+  topic: "contract work",
+  subject: "New portfolio message from Sarah Johnson: contract work",
   message:
     "Hi Gilead,\n\nI came across your portfolio and I'm really impressed with your work at the intersection of design and code. I'd love to discuss a potential collaboration on a music visualization project.\n\nLooking forward to hearing from you!\n\nBest regards,\nSarah",
 };

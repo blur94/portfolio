@@ -267,6 +267,15 @@ Only durable decisions belong here. Always record _why_ — not just what.
 
 ---
 
+### Contact Form Is a Sentence With Native Fields, Posted as FormData
+
+**Date:** 2026-12-10
+**Decision:** The contact form is a Visby sentence with inline native fields (name, optional company, a `<select>` topic, email), then an ordinary labelled message textarea. Each inline field has its own visually hidden `<label>` beside it, not around it. `sendContactEmail` takes `FormData` and the form passes it as `action`, so the form posts to the server action before JavaScript loads. With JavaScript, `onSubmit` validates with Mantine, prevents the default and dispatches the same `FormData` in a transition.
+**Reason:** The owner asked how visitors would write their message in a sentence form. The sentence carries only the short facts, and free text stays in a normal box. Native inputs and a native `<select>` keep keyboard, screen-reader and mobile-picker behaviour without a custom listbox. Before this change the form had no `action`, so without JavaScript it sent a GET with the visitor's details in the URL.
+**Implications:** New contact fields go in `contactSchema`, `contactFields` and the email template together. Topic options must match work the site already describes. The server returns `fieldErrors` and the submitted `values`, so a page rendered without JavaScript shows the errors and refills the form. The plain stacked form is in git history (`src/components/ContactForm.tsx` at `5f5b376`) if the sentence form has to go.
+
+---
+
 <!-- ═══════════════════════════════════════════════════════════════
      MULTI-AGENT ORG UPGRADE
      Frozen routing rules for the multi-agent org. HR must apply them
