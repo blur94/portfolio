@@ -6,6 +6,8 @@ interface CountStatProps {
   /** Display number, can include prefix/suffix like "6+", "-40%", "₦2.4M", "<60ms" */
   number: string;
   label: string;
+  /** "hero" (default): large and centred. "column": smaller and left-aligned, for ruled stat columns. */
+  variant?: "hero" | "column";
 }
 
 /**
@@ -15,7 +17,8 @@ interface CountStatProps {
  * the client resets it to 0 only when it is going to animate.
  * Date-like values ("02/2024") and prefers-reduced-motion show the final value as is.
  */
-export function CountStat({ number, label }: CountStatProps) {
+export function CountStat({ number, label, variant = "hero" }: CountStatProps) {
+  const isColumn = variant === "column";
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,7 +79,11 @@ export function CountStat({ number, label }: CountStatProps) {
   }, [number]);
 
   return (
-    <div className="flex flex-col items-center gap-3 text-center">
+    <div
+      className={
+        isColumn ? "flex flex-col items-start gap-3 text-left" : "flex flex-col items-center gap-3 text-center"
+      }
+    >
       {/* role="img" keeps the final value as the accessible name while the text animates */}
       <div
         ref={ref}
@@ -85,7 +92,7 @@ export function CountStat({ number, label }: CountStatProps) {
         className="leading-none tabular-nums"
         style={{
           fontFamily: "var(--font-heading)",
-          fontSize: "clamp(72px, 9vw, 128px)",
+          fontSize: isColumn ? "clamp(48px, 5vw, 72px)" : "clamp(72px, 9vw, 128px)",
           fontWeight: 500,
           letterSpacing: "-0.06em",
           color: "var(--text-primary)",

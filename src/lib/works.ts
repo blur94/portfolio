@@ -4,6 +4,12 @@ export type WorkArtifact =
       src: string;
       width: number;
       height: number;
+      /**
+       * Opaque area of a mock exported on a padded transparent canvas, in image
+       * pixels. The page shows only this rectangle. Measured, never guessed;
+       * delete it when the file is re-exported full-bleed. See CONTRACTS.md.
+       */
+      trim?: { x: number; y: number; width: number; height: number };
     }
   | { kind: "code"; language: string; body: string };
 
@@ -103,6 +109,7 @@ export const works: Work[] = [
           src: "/projects/prune/customer.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 301, width: 1440, height: 839 },
         },
       },
       {
@@ -222,6 +229,7 @@ export const works: Work[] = [
           src: "/projects/heliumid/light.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 335, width: 1440, height: 769 },
         },
       },
       {
@@ -550,6 +558,7 @@ validateAccountNumber("12345678", "GB");                // 8-digit + sort code
           src: "/projects/raia/countries.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 151, width: 1440, height: 1138 },
         },
       },
       {
@@ -560,6 +569,7 @@ validateAccountNumber("12345678", "GB");                // 8-digit + sort code
           src: "/projects/raia/admin.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 336, width: 1440, height: 768 },
         },
       },
       {
@@ -570,6 +580,7 @@ validateAccountNumber("12345678", "GB");                // 8-digit + sort code
           src: "/projects/raia/light.png",
           width: 1920,
           height: 1440,
+          trim: { x: 88, y: 237, width: 1744, height: 1064 },
         },
       },
     ],

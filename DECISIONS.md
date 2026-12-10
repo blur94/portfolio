@@ -231,6 +231,15 @@ Only durable decisions belong here. Always record _why_ — not just what.
 
 ---
 
+### Case Studies Use Label-Left Sections
+
+**Date:** 2026-12-10
+**Decision:** Case-study body sections (`CaseSection` in `src/app/works/[slug]/page.tsx`) sit on a hairline rule with the section number and a Visby `h2` in a left column (sticky on desktop) and the content on the right, instead of grey boxes and centred headings. Process puts its steps below the heading at full width, so screenshots render as large as the container allows. Padded process screenshots carry an optional `trim` (the measured opaque rectangle) on their image artifact, rendered through `CoverImage`.
+**Reason:** Adapted from the Eleven Energy solutions page. The ruled two-column rhythm reads as one editorial document, and the 01 / 06 counter gives a long page a sense of position. About 40-60% of each padded mock was transparent canvas.
+**Implications:** Use `SectionHeader` for page-level openers and `CaseSection` for the long-form sections of a case study. Image artifacts reserve their aspect ratio and are capped at 88svh tall. Delete an artifact's `trim` when its file is re-exported full-bleed.
+
+---
+
 ### CTASection Renders Per Page, Not in the Layout
 
 **Date:** 2026-12-10

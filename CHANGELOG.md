@@ -17,6 +17,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Rebuilt `Footer` as a rounded sheet under the CTA: logo and descriptor, a Pages column, an Elsewhere column with social icons, and the credit row.
 - `CTASection` now closes About and Writing as well. Contact has none, because the CTA points at its own form.
 
+### 2026-12-10: Case-study pages (phase 2)
+
+- Reworked `src/app/works/[slug]/page.tsx` after the Eleven Energy solutions page. The masthead has the category kicker and serif title on the left and the overview on the right, split into short paragraphs at sentence ends (no wording changed) and capped at 60ch, with an `arrow` Visit button and the "Login required" hint where the link is gated.
+- Key facts (role, client, engagement, year, category, status, stack) now sit in a ruled row under the masthead with small-text tracking per `DESIGN.md`.
+- The cover fills a 16:10 frame edge to edge through `CoverImage`, so `coverCrop` applies, replacing the letterboxed 4:3 figure.
+- Body sections use a new label-left `CaseSection`: hairline rule, a 01 / 06 counter and Visby `h2` in a sticky left column, content on the right. No grey boxes. Process steps are numbered with their screenshots at full container width and code aligned to the content column. Outcomes are ruled stat columns (new `variant="column"` on `CountStat`, same count-up).
+- Process screenshots reserve their aspect ratio and are capped at 88svh tall. Five padded mocks (Prune customer, Helium ID light, RAIA countries, admin and light) get a measured `trim`, so only the mock shows, not the empty canvas.
+- Previous and next projects are now cards with title and descriptor, followed by the shared `CTASection`. Reveals and word rises run on section entry only.
+
 ### 2026-12-09: Home and Works polish (phase 1)
 
 - Added fluid section headings, size-scaled tracking and motion tokens to `DESIGN.md`, with a summary in `STYLE.md`.

@@ -63,4 +63,22 @@ type Work = {
 - Leave `coverCrop` out for full-bleed covers (Gazettes, LegiPro, FarmGrow, RAIA, Veriv Africa). `CoverImage` then uses `object-cover object-top`.
 - Measure the rectangle from the image, don't guess it. The current values exclude the 52px browser bar and 12px at the bottom, so the window's rounded corners never show.
 - When a cover is re-exported full-bleed, delete its `coverCrop` in the same change.
-- Case-study pages and Open Graph images still use the whole `coverImage`.
+- The case-study page also shows the cover through `CoverImage` (16:10), so `coverCrop` applies there too. Open Graph images still use the whole `coverImage`.
+
+---
+
+## Process image trim
+
+**Defined in:** `src/lib/works.ts` (`WorkArtifact`, image kind, optional `trim`)
+**Status:** materialized in code
+
+```ts
+trim?: { x: number; y: number; width: number; height: number };
+```
+
+**Producer:** the works data, for process screenshots exported as a mock on a padded transparent canvas.
+**Consumer:** `ArtifactBlock` in `src/app/works/[slug]/page.tsx`, which frames only that rectangle via `CoverImage`.
+
+**Rules:**
+- The rectangle is the mock's opaque area (alpha above 250), measured with sharp, not guessed. It keeps the browser bar or laptop frame; it only drops the empty canvas and shadow.
+- Delete `trim` when the file is re-exported full-bleed.
