@@ -1,7 +1,6 @@
 import * as React from "react";
 import {
   Body,
-  Button,
   Column,
   Container,
   Head,
@@ -28,7 +27,7 @@ interface ContactFormNotificationProps {
 
 /**
  * The email Gilead receives when someone submits the contact form.
- * It follows the site's dark theme: black page, one lime action, hairline rules.
+ * It follows the site's dark theme: black page, hairline rules, a lime rule beside the message.
  * Email clients cannot load Visby CF or Instrument Serif, so it uses system
  * sans and Georgia italic as the nearest fallbacks.
  */
@@ -70,7 +69,6 @@ const ContactFormNotification = ({
                 muted: "#929292",
                 rule: "#2b2b2b",
                 lime: "#f2fb7a",
-                onlime: "#0f0f0f",
               },
             },
           },
@@ -114,15 +112,11 @@ const ContactFormNotification = ({
               </Text>
             </Section>
 
-            {/* The one action */}
-            <Section className="mt-[32px]">
-              <Button
-                href={`mailto:${email}`}
-                className="rounded-full bg-lime px-[22px] py-[12px] text-[14px] leading-[20px] font-semibold text-onlime no-underline"
-              >
-                Reply to {firstName}
-              </Button>
-            </Section>
+            {/* How to answer: a button here could only start a new email, not a reply */}
+            <Text className="m-0 mt-[24px] text-[14px] leading-[22px] text-soft">
+              Reply to this email to answer {firstName}. Your reply goes to{" "}
+              <span className="text-ink">{email}</span>.
+            </Text>
 
             {/* Details */}
             <Section className="mt-[36px] border-0 border-t border-solid border-rule">
@@ -146,7 +140,7 @@ const ContactFormNotification = ({
               <Link href={siteUrl} className="text-muted underline">
                 gileadodo.com
               </Link>
-              . Replying to this email goes straight to {firstName}.
+              .
             </Text>
           </Container>
         </Body>
