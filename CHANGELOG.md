@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-10: Contact email reply hint
+
+- Removed the "Reply to …" button from the contact notification email. A button in an email can only open a `mailto:` link, which starts a new message instead of replying in the thread. The email now says to reply to it; the reply-to header already sends that reply to the visitor.
+
 ## [2.3] - 2026-12-10
 
 ### 2026-12-10: Contact notification email
