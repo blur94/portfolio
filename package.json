@@ -14,6 +14,7 @@
     "@mantine/form": "^9.2.1",
     "@phosphor-icons/react": "^2.1.10",
     "@react-email/components": "^1.0.9",
+    "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.13.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

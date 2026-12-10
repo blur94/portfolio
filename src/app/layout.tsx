@@ -3,6 +3,7 @@ import { Instrument_Serif, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -129,6 +130,7 @@ export default function RootLayout({
           <main className="flex min-h-0 flex-1 flex-col">{children}</main>
           <Footer />
         </div>
+        <SpeedInsights />
       </body>
     </html>
   );
