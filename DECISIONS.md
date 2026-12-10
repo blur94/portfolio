@@ -267,6 +267,15 @@ Only durable decisions belong here. Always record _why_ — not just what.
 
 ---
 
+### Nav Button Opens the Contact Form in a Dialog
+
+**Date:** 2026-12-10
+**Decision:** The nav's lime button is "Get in touch". It is a link to `/contact#contact-form` that, on desktop with JavaScript, opens `ContactDialog` (the same `ContactForm`, `size="dialog"`) instead of navigating. The mobile menu's button and the Contact nav link always go to the Contact page, and on the Contact page the button only scrolls to the inline form.
+**Reason:** The old button duplicated the Work link. A dialog lets a visitor write from any page without losing their place, while a long form in a modal is awkward with a phone keyboard.
+**Implications:** `ContactForm` uses fixed field ids, so only one copy may be on a page: never render `ContactDialog` on `/contact`. The dialog is loaded with `next/dynamic` on first hover, focus or click, and its portal stays mounted so typed text survives closing.
+
+---
+
 ### Contact Form Is a Sentence With Native Fields, Posted as FormData
 
 **Date:** 2026-12-10

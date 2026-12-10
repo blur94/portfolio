@@ -42,8 +42,10 @@ function restoreValues(values?: Partial<Record<ContactField, string>>): ContactF
  * topic, email), then an ordinary labelled message box. It posts to the
  * sendContactEmail server action, so it also works as a plain HTML form before
  * JavaScript loads. With JavaScript, fields validate on blur and on submit.
+ * `size="dialog"` is the tighter setting used inside ContactDialog.
  */
-export function ContactForm() {
+export function ContactForm({ size = "page" }: { size?: "page" | "dialog" }) {
+  const inDialog = size === "dialog";
   const [serverState, dispatch, isPending] = useActionState<ContactActionState, FormData>(
     sendContactEmail,
     { status: "idle" },
@@ -142,7 +144,13 @@ export function ContactForm() {
 
   return (
     <form action={dispatch} onSubmit={handleSubmit} noValidate>
-      <p className="font-heading text-[clamp(24px,2.6vw,38px)] leading-[1.75] font-medium tracking-[-0.03em] text-pretty text-(--text-secondary)">
+      <p
+        className={cn(
+          // Size and line height travel together: tailwind-merge drops a separate leading class.
+          inDialog ? "text-[clamp(20px,2vw,26px)]/[1.75]" : "text-[clamp(24px,2.6vw,38px)]/[1.75]",
+          "font-heading font-medium tracking-[-0.03em] text-pretty text-(--text-secondary)",
+        )}
+      >
         Hi Gilead, I&rsquo;m{" "}
         <Blank label="Your name" htmlFor={fieldId("name")}>
           <input
@@ -222,7 +230,7 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="mt-10 flex flex-col gap-2.5">
+      <div className={cn("flex flex-col gap-2.5", inDialog ? "mt-7" : "mt-10")}>
         <label
           htmlFor={fieldId("message")}
           className="font-heading text-xs font-semibold tracking-[0.08em] text-(--text-tertiary) uppercase"
@@ -235,16 +243,19 @@ export function ContactForm() {
         <textarea
           {...fieldProps("message", "cf-message-hint")}
           required
-          rows={6}
+          rows={inDialog ? 4 : 6}
           maxLength={5000}
-          className="mt-1 min-h-42 w-full resize-y rounded-xl border border-(--border-faint) bg-(--bg-page) px-4 py-3.5 text-lg leading-[1.5] tracking-[-0.02em] text-(--text-primary) transition-colors duration-(--motion-fast) outline-none placeholder:text-(--text-muted) hover:border-(--border-default) focus-visible:border-(--text-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--text-primary) aria-invalid:border-destructive"
+          className={cn(
+            inDialog ? "min-h-30" : "min-h-42",
+            "mt-1 w-full resize-y rounded-xl border border-(--border-faint) bg-(--bg-page) px-4 py-3.5 text-lg leading-[1.5] tracking-[-0.02em] text-(--text-primary) transition-colors duration-(--motion-fast) outline-none placeholder:text-(--text-muted) hover:border-(--border-default) focus-visible:border-(--text-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--text-primary) aria-invalid:border-destructive",
+          )}
         />
         <div aria-live="polite">
           {errors.message ? <FieldError id={errorId("message")}>{errors.message}</FieldError> : null}
         </div>
       </div>
 
-      <Button type="submit" variant="arrow" disabled={isPending} className="mt-8">
+      <Button type="submit" variant="arrow" disabled={isPending} className={inDialog ? "mt-6" : "mt-8"}>
         {isPending ? "Sending…" : "Send message"}
       </Button>
 
