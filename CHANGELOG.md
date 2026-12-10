@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+## [2.3.1] - 2026-12-10
+
 ### 2026-12-10: Nav "Get in touch" dialog
 
 - Changed the nav button from "View selected work", which repeated the Work link, to "Get in touch". On desktop it opens the contact form in a dialog (`ContactDialog`, on a new `ui/dialog`), so a visitor can write without leaving the page. The Contact link still goes to the Contact page.
