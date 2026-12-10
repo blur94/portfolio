@@ -15,7 +15,7 @@ Maps each public route to the source that edits it, and records the status of ev
 | `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | The canonical host is the apex `https://gileadodo.com`, because www redirects there |
 | Social preview | `src/app/opengraph-image.tsx`, `generateMetadata` in `works/[slug]/page.tsx` | Case studies use their cover image |
 | Shared chrome | `src/components/Nav.tsx`, `Footer.tsx`, `src/app/layout.tsx` | Footer holds the social links. Layout holds the default metadata |
-| Unused | `src/app/api/hello/route.ts`, `src/app/api/send-email/route.ts` | Template route and an API route the form doesn't call |
+| Unused | `src/app/api/hello/route.ts` | Template route |
 
 ## Engagement types
 

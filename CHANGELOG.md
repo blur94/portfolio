@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Redesigned `ContactFormNotification`, the email sent to hello@gileadodo.com when the contact form is submitted, to match the site: black sheet, hairline rules, one lime "Reply to …" button. The heading reads the form's sentence back ("Sarah Johnson from Example Ltd would like to talk about contract work."), the message sits beside a lime rule, and From, Email, Company and Topic are ruled rows.
 - Removed the old amber palette, the repeated Subject row, the "Software Developer" line, the phone number and the six social links. The inbox preview line is now the start of the message.
 - Dropped the unused `subject` prop from the template; the email subject itself is unchanged.
+- Removed the unused `/api/send-email` route. Nothing called it, and it let anyone POST a message to the inbox with no rate limit. The contact form uses the `sendContactEmail` server action.
 
 ### 2026-12-10: Contact page (phase 5)
 

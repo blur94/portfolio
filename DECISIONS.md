@@ -49,7 +49,7 @@ Only durable decisions belong here. Always record _why_ — not just what.
 **Date:** 2025-05 (migrated from nodemailer)
 **Decision:** Contact form email delivery via Resend SDK.
 **Reason:** Resend is simpler to configure for transactional email in serverless (Next.js API routes) than nodemailer. Migrated per git history.
-**Implications:** `RESEND_API_KEY` env var required. Email sending logic lives in `src/app/api/send-email/route.ts`.
+**Implications:** `RESEND_API_KEY` env var required. Email sending logic lives in the `sendContactEmail` server action in `src/app/contact/actions.ts`.
 
 ---
 

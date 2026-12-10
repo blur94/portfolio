@@ -61,7 +61,7 @@ Waiting on owner input. Spec: `docs/portfolio-career-improvement-agent-spec.md` 
 - Content validation script for required case-study fields, duplicate slugs and stale years (TECH-004)
 - First Writing article, then add it to the sitemap and remove `noindex`
 - Valid "Download CV" link once a canonical CV is published
-- Remove the template `/api/hello` route and the unused `/api/send-email` route
+- Remove the template `/api/hello` route
 - Spam protection on the contact form
 - PWA manifest and icons (already added per git history)
 - Blog / article section (referenced in typography scale; `/writing` ships a "Coming Soon" placeholder)
