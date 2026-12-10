@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+## [2.3] - 2026-12-10
+
 ### 2026-12-10: Contact notification email
 
 - Redesigned `ContactFormNotification`, the email sent to hello@gileadodo.com when the contact form is submitted, to match the site: black sheet, hairline rules, one lime "Reply to …" button. The heading reads the form's sentence back ("Sarah Johnson from Example Ltd would like to talk about contract work."), the message sits beside a lime rule, and From, Email, Company and Topic are ruled rows.
