@@ -7,6 +7,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-10: Nav "Get in touch" dialog
+
+- Changed the nav button from "View selected work", which repeated the Work link, to "Get in touch". On desktop it opens the contact form in a dialog (`ContactDialog`, on a new `ui/dialog`), so a visitor can write without leaving the page. The Contact link still goes to the Contact page.
+- The button is a real link to `/contact#contact-form`: without JavaScript, on a modified click, and in the mobile menu it goes to the Contact page. On the Contact page it scrolls to the form already there.
+- The dialog keeps what was typed when it is closed and reopened, and its code is fetched only when the button is hovered, focused or clicked.
+- Added a `size="dialog"` setting to `ContactForm` for the tighter layout.
+- Fixed arrow-button labels sitting high: the label is now trimmed to cap height and baseline, so the letters are centred in the pill.
+
 ### 2026-12-10: Contact email reply hint
 
 - Removed the "Reply to …" button from the contact notification email. A button in an email can only open a `mailto:` link, which starts a new message instead of replying in the thread. The email now says to reply to it; the reply-to header already sends that reply to the visitor.

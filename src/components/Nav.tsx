@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sun, Moon, ArrowUpRight, Menu } from "lucide-react";
@@ -17,6 +18,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+
+// The contact form is only fetched when the button is hovered, focused or clicked.
+const loadContactDialog = () => import("@/components/ContactDialog");
+const ContactDialog = dynamic(loadContactDialog, { ssr: false });
+
+const CONTACT_FORM_HREF = "/contact#contact-form";
 
 const navLinks = [
   { label: "Work", href: "/works" },
@@ -39,6 +46,20 @@ export function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactLoaded, setContactLoaded] = useState(false);
+
+  // The Contact page already shows the form, so there the button is a plain link to it.
+  const onContactPage = pathname === "/contact";
+
+  // Without JavaScript, or with a modified click, this stays a link to the Contact page.
+  const openContact = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (onContactPage) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setContactLoaded(true);
+    setContactOpen(true);
+  };
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -148,12 +169,20 @@ export function Nav() {
             {themeToggle}
 
             <Button
-              render={<Link href="/works" />}
+              render={
+                <Link
+                  href={CONTACT_FORM_HREF}
+                  onClick={openContact}
+                  onPointerEnter={loadContactDialog}
+                  onFocus={loadContactDialog}
+                  aria-haspopup={onContactPage ? undefined : "dialog"}
+                />
+              }
               nativeButton={false}
               variant="arrow"
               className="hidden h-10 gap-2.5 pr-1 pl-4 text-sm lg:inline-flex [&_[data-slot=button-arrow]]:size-8"
             >
-              View selected work
+              Get in touch
             </Button>
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -225,19 +254,24 @@ export function Nav() {
 
                 <Button
                   render={
-                    <Link href="/works" onClick={() => setMobileOpen(false)} />
+                    // Small screens go to the Contact page: a long form is awkward in a modal there.
+                    <Link href={CONTACT_FORM_HREF} onClick={() => setMobileOpen(false)} />
                   }
                   nativeButton={false}
                   variant="arrow"
                   className="mt-4 w-full justify-between"
                 >
-                  View selected work
+                  Get in touch
                 </Button>
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </header>
+
+      {contactLoaded && !onContactPage && (
+        <ContactDialog open={contactOpen} onOpenChange={setContactOpen} />
+      )}
     </>
   );
 }

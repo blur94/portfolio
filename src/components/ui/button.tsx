@@ -64,7 +64,15 @@ function Button({
       )}
       {...props}
     >
-      {children}
+      {isArrow ? (
+        // Visby CF sits high in its line box. Trimming the label to cap height and
+        // baseline centres the letters themselves; browsers without text-box keep the old position.
+        <span data-slot="button-label" className="[text-box:trim-both_cap_alphabetic]">
+          {children}
+        </span>
+      ) : (
+        children
+      )}
       {isArrow && (
         <span
           data-slot="button-arrow"
