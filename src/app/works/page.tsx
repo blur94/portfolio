@@ -2,6 +2,7 @@ import { Container } from "@/components/Container";
 import { CTASection } from "@/components/CTASection";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
+import { WorksIndex } from "@/components/WorksIndex";
 import { sharedOpenGraph } from "@/lib/site";
 import { works } from "@/lib/works";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,10 @@ export const metadata = {
 };
 
 export default function Works() {
+  // The same three as Home's Selected Work, as cards; the rest as index rows.
+  const featured = works.slice(0, 3);
+  const rest = works.slice(3);
+
   return (
     <>
       {/* CSS-only entrance (tw-animate-css): it runs without JS and does not wait for hydration. */}
@@ -39,26 +44,39 @@ export default function Works() {
         </Container>
       </section>
 
-      <section aria-labelledby="projects-heading" className="pb-28 md:pb-32">
+      <section aria-labelledby="featured-heading" className="pb-20 md:pb-24">
         <Container>
-          <h2 id="projects-heading" className="sr-only">
-            Projects
+          <h2 id="featured-heading" className="sr-only">
+            Featured projects
           </h2>
-          <div className="grid items-start gap-x-8 gap-y-14 border-t border-(--border-faint) pt-12 md:grid-cols-3 md:gap-y-16 md:pt-16">
-            {works.map((work, index) => {
-              const column = index % 3;
-              const row = Math.floor(index / 3);
-              return (
-                <Reveal
-                  key={work.slug}
-                  delay={column * 80}
-                  className={cn((row + column) % 2 === 1 && "md:mt-16")}
-                >
-                  <ProjectCard work={work} priority={index < 3} />
-                </Reveal>
-              );
-            })}
+          <div className="grid items-start gap-x-8 gap-y-14 border-t border-(--border-faint) pt-12 md:grid-cols-3 md:pt-16">
+            {featured.map((work, index) => (
+              <Reveal
+                key={work.slug}
+                delay={index * 80}
+                className={cn(index % 2 === 1 && "md:mt-16")}
+              >
+                <ProjectCard work={work} priority />
+              </Reveal>
+            ))}
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="index-heading" className="pb-28 md:pb-32">
+        <Container>
+          <Reveal className="mb-6 flex items-end justify-between gap-6 md:mb-8">
+            <h2
+              id="index-heading"
+              className="text-[clamp(26px,2.4vw,32px)] leading-[1.1] font-semibold tracking-[-0.04em] text-(--text-primary)"
+            >
+              More projects
+            </h2>
+            <p className="font-heading text-sm font-medium tracking-normal text-(--text-tertiary) tabular-nums">
+              {String(rest.length).padStart(2, "0")} projects
+            </p>
+          </Reveal>
+          <WorksIndex works={rest} startAt={featured.length + 1} />
         </Container>
       </section>
 

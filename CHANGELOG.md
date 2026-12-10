@@ -7,6 +7,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-10: Works index and Home film strip (phase 6)
+
+- `/works` shows the first three works (the same as Home's Selected Work) as cards, then the other eight as a ruled index in a new `WorksIndex`. Each row is one link: number (04–11), Visby title, descriptor, category and year, a Live dot, and an arrow that turns 45° and goes lime on hover or focus. With a fine pointer the cover fades in as a 128px thumbnail on hover or focus; on touch screens the thumbnail always shows. It is all CSS, so the list works without JavaScript.
+- Home has a new `FilmStrip` between the stats row and the About teaser: seven covers (works not shown as cards, minus Raia, whose cover the About teaser uses) in a natively scrollable row with snap. The first frame lines up with the page container and the strip runs to the window edge. Each frame links to its case study, named by the project title, with a title and category · year caption. From 768px, step buttons move one frame and disable at each end. They need JavaScript and are hidden without it.
+- Covers load lazily through `CoverImage` with matching `sizes`. None is above the fold. Chrome's lazy-load margin fetches the first three frames early, about 40KB of WebP at 1440px.
+- The film strip's scrollbar is thin and uses `--border-default` on a transparent track, so it is no longer a heavy white bar in dark mode.
+
 ### 2026-12-10: About page (phase 4)
 
 - Reworked `src/app/about/page.tsx` to match Home and the case-study pages. The masthead (Kicker, serif `h1`, lede) is left-aligned in a `Container`, with the lede capped at 60ch instead of centred under a left-aligned heading, and uses the same CSS-only entrance.

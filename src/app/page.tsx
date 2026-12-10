@@ -9,6 +9,7 @@ import { Container } from "@/components/Container";
 import { CountStat } from "@/components/CountStat";
 import { CoverImage } from "@/components/CoverImage";
 import { CTASection } from "@/components/CTASection";
+import { FilmStrip } from "@/components/FilmStrip";
 import { Kicker } from "@/components/Kicker";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
@@ -34,6 +35,18 @@ export default function Home() {
   const yearsBuilding = Temporal.Now.plainDateISO().year - 2020;
   const liveProjects = works.filter((work) => work.isLive).length;
   const raia = works.find((work) => work.slug === "raia");
+  // Works not already shown as cards above, minus Raia, whose cover the About teaser uses.
+  const stripFrames = works
+    .slice(3)
+    .filter((work) => work.slug !== "raia")
+    .map(({ slug, title, category, year, coverImage, coverCrop }) => ({
+      slug,
+      title,
+      category,
+      year,
+      coverImage,
+      coverCrop,
+    }));
 
   return (
     <>
@@ -139,7 +152,16 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 5. ABOUT TEASER ─────────────────────────────────────── */}
+      {/* ── 5. FILM STRIP ──────────────────────────────────────── */}
+      <FilmStrip
+        frames={stripFrames}
+        id="more-work-heading"
+        kicker="More of the work"
+        title="Other builds,"
+        titleDim="in screenshots."
+      />
+
+      {/* ── 6. ABOUT TEASER ─────────────────────────────────────── */}
       <section aria-labelledby="about-heading" className="py-24 md:py-32">
         <Container>
           <SectionHeader
@@ -202,7 +224,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 6. CLOSING CTA ──────────────────────────────────────── */}
+      {/* ── 7. CLOSING CTA ──────────────────────────────────────── */}
       <CTASection />
     </>
   );

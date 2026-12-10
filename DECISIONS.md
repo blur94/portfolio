@@ -258,6 +258,15 @@ Only durable decisions belong here. Always record _why_ — not just what.
 
 ---
 
+### Horizontal Strips Scroll Natively; Hover Previews Are CSS-Only
+
+**Date:** 2026-12-10
+**Decision:** The Home `FilmStrip` is a native `overflow-x: auto` row with scroll snap, not a scroll-linked GSAP drift or an autoplay carousel. Step buttons are an extra for mouse users. They are shown only under `html.js` and from 768px. The `WorksIndex` cover preview is a fixed-size thumbnail inside the row, shown with `pointer-fine:` and `group-hover` / `group-focus-visible` variants, not an element that follows the pointer.
+**Reason:** A drift tied to vertical scroll fights the user's own horizontal scroll, and needs a separate reduced-motion and no-JS path. Native scroll already works without JavaScript, with the keyboard (a focused frame scrolls into view) and under reduced motion. A thumbnail in a reserved grid column cannot shift layout or be clipped, and needs no script.
+**Implications:** New horizontal galleries should reuse this pattern. Anything that needs JavaScript stays hidden until `html.js` is set. Touch screens get the static version: the index thumbnail always shows and the strip is swiped.
+
+---
+
 <!-- ═══════════════════════════════════════════════════════════════
      MULTI-AGENT ORG UPGRADE
      Frozen routing rules for the multi-agent org. HR must apply them

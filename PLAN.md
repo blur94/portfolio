@@ -39,6 +39,7 @@ Branch `feat/eleven-inspired-polish`. Phase 1 (Home and Works) is implemented an
 - Phase 2 (case-study pages) is implemented and not yet reviewed by the owner.
 - Phase 3 (Nav capsule, Footer sheet, `CTASection` on every page but Contact) is implemented and not yet reviewed by the owner.
 - Phase 4 (About: masthead, label-left sections, sticky experience timeline) is implemented and not yet reviewed by the owner.
+- Phase 6 (works index rows on `/works`, film strip on Home) is implemented and not yet reviewed by the owner.
 - Next phase: Contact.
 - Re-export the padded process screenshots full-bleed (`prune/customer.png`, `heliumid/light.png`, `raia/countries.png`, `raia/admin.png`, `raia/light.png`), then delete their `trim` entries.
 - Re-export padded project covers full-bleed, then delete their `coverCrop` entries.
