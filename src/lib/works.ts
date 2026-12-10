@@ -452,7 +452,8 @@ packages/
     category: "HR Tech",
     tags: ["Next.js", "TypeScript", "Mantine", "AG Grid", "React Flow"],
     isLive: true,
-    liveUrl: "https://paystat.dev",
+    liveUrl: "https://workstat.app",
+    liveUrlGated: true,
     coverImage: "/projects/workstat/cover.png",
     context:
       "Payroll spans countries, banking formats, and org structures that differ at every company. Workstat runs each company as a tenant on its own subdomain. It validates bank accounts and IBANs across 15+ countries' formats, generates and edits org charts, and exports payroll reports, so HR teams can pay people accurately and on time.",
