@@ -6,7 +6,7 @@ interface CountStatProps {
   /** Display number, can include prefix/suffix like "6+", "-40%", "₦2.4M", "<60ms" */
   number: string;
   label: string;
-  /** "hero" (default): large and centred. "column": smaller and left-aligned, for ruled stat columns. */
+  /** "hero" (default): large and centred. "column": smaller, left-aligned and sized to its column, for ruled stat columns. */
   variant?: "hero" | "column";
 }
 
@@ -81,7 +81,9 @@ export function CountStat({ number, label, variant = "hero" }: CountStatProps) {
   return (
     <div
       className={
-        isColumn ? "flex flex-col items-start gap-3 text-left" : "flex flex-col items-center gap-3 text-center"
+        isColumn
+          ? "flex flex-col items-start gap-3 text-left"
+          : "flex flex-col items-center gap-3 text-center"
       }
     >
       {/* role="img" keeps the final value as the accessible name while the text animates */}
@@ -89,10 +91,16 @@ export function CountStat({ number, label, variant = "hero" }: CountStatProps) {
         ref={ref}
         role="img"
         aria-label={number}
-        className="leading-none tabular-nums"
+        // Column numbers scale with the row they sit in (cqi of the nearest @container,
+        // the outcome grid), not the viewport, so every number in a row matches and a
+        // wide value such as "02/2024" never runs into the next column's divider.
+        className={
+          isColumn
+            ? "text-[clamp(32px,6cqi,56px)] leading-none tabular-nums"
+            : "text-[clamp(72px,9vw,128px)] leading-none tabular-nums"
+        }
         style={{
           fontFamily: "var(--font-heading)",
-          fontSize: isColumn ? "clamp(48px, 5vw, 72px)" : "clamp(72px, 9vw, 128px)",
           fontWeight: 500,
           letterSpacing: "-0.06em",
           color: "var(--text-primary)",

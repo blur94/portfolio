@@ -334,7 +334,8 @@ export default async function WorkView({ params }: WorkPageProps) {
 
         {work.outcomes.length ? (
           <CaseSection {...sectionProps("Outcome")}>
-            <div className="grid border-t border-(--border-faint) md:grid-cols-3">
+            {/* @container: CountStat's column numbers size themselves to this row. */}
+            <div className="@container grid border-t border-(--border-faint) md:grid-cols-3">
               {work.outcomes.map((outcome, index) => (
                 <div
                   key={`${outcome.number}-${outcome.label}`}

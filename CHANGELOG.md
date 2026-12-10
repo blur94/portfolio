@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Home has a new `FilmStrip` between the stats row and the About teaser: seven covers (works not shown as cards, minus Raia, whose cover the About teaser uses) in a natively scrollable row with snap. The first frame lines up with the page container and the strip runs to the window edge. Each frame links to its case study, named by the project title, with a title and category · year caption. From 768px, step buttons move one frame and disable at each end. They need JavaScript and are hidden without it.
 - Covers load lazily through `CoverImage` with matching `sizes`. None is above the fold. Chrome's lazy-load margin fetches the first three frames early, about 40KB of WebP at 1440px.
 - The film strip's scrollbar is thin and uses `--border-default` on a transparent track, so it is no longer a heavy white bar in dark mode.
+- Fixed case-study Outcome numbers running into the column divider (Veriv Africa's "02/2024" at about 1065px). `CountStat variant="column"` now sizes its number to the outcome row (`clamp(32px, 6cqi, 56px)`, with the grid as `@container`) instead of the viewport, so every number in a row matches and keeps clear of the divider at every width.
 
 ### 2026-12-10: About page (phase 4)
 
