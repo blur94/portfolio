@@ -144,7 +144,7 @@ Only durable decisions belong here. Always record _why_ — not just what.
 **Date:** 2025-05-14
 **Decision:** The "Have a project in mind?" section is a single shared component used on every page above the footer.
 **Reason:** It appears identically on Home, Works, Works > View, and Contact in the Figma designs.
-**Implications:** Any copy/button changes need only be made in one place.
+**Implications:** Any copy/button changes need only be made in one place. It lives in `src/components/CTASection.tsx` (added 2026-12-09, with the wording from `/works`). Home and Works use it; the other pages adopt it in later polish phases.
 
 ---
 
@@ -210,6 +210,24 @@ Only durable decisions belong here. Always record _why_ — not just what.
 **Decision:** `siteUrl` and `sharedOpenGraph` in `src/lib/site.ts` are the single source for the canonical origin and shared social metadata. Each page sets its own `openGraph` title, description and URL.
 **Reason:** Pages that inherited the root `openGraph` shared as the homepage.
 **Implications:** Next.js replaces a parent's `openGraph` object, so a new page must spread `sharedOpenGraph` and set its own values.
+
+---
+
+### Scroll Reveals Use CSS and IntersectionObserver
+
+**Date:** 2026-12-09
+**Decision:** Simple scroll reveals (fade and rise, word rise on Visby headings) are CSS transitions toggled by an IntersectionObserver in the `Reveal` and `WordRise` client components. GSAP stays for timelines, sequences and scroll-linked animation. The hidden start state applies only when the pre-paint script in `layout.tsx` has added a `js` class to `<html>`, and `prefers-reduced-motion: reduce` shows everything at once.
+**Reason:** A one-off fade does not need GSAP in the client bundle. Gating the hidden state on `html.js` means crawlers and no-JS visitors always see the content, and the hidden state is applied before first paint, so nothing flashes or shifts.
+**Implications:** Reveals animate only `opacity` and `transform`, so they cause no layout shift. Do not use `WordRise` on Instrument Serif text, because its mask clips the italic swashes. New entrance effects should use these components before reaching for GSAP.
+
+---
+
+### Cover Crops Live in Work Data
+
+**Date:** 2026-12-09
+**Decision:** Covers exported as a browser window on a padded transparent canvas carry an optional `coverCrop` in `src/lib/works.ts`: the image size and the rectangle of the screenshot below the browser bar. `CoverImage` uses it to fill its frame with the screenshot. Full-bleed covers (Gazettes, LegiPro, and the re-exported FarmGrow, RAIA and Veriv Africa) leave it out and use `object-cover`.
+**Reason:** About 55% of the padded covers was empty canvas, so the UI looked tiny in cards. Cropping in code avoids re-exporting assets now, and the field can be dropped once covers are re-exported full-bleed.
+**Implications:** A new padded cover needs a `coverCrop`. Measure it from the image rather than guessing. See `CONTRACTS.md`.
 
 ---
 

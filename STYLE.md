@@ -51,6 +51,8 @@ Rules:
 - Use Inter for running copy.
 - Preserve the split hero heading pattern: one semantic `h1` with inline spans for dim serif text and bold Visby name text.
 - Follow `DESIGN.md` for exact scale, line-height, and letter-spacing values.
+- Section openers use `SectionHeader`: a hairline rule, a `Kicker`, and a fluid Visby `h2` (`clamp(36px, 4.2vw, 60px)`) whose second clause can be set in `--text-display-dim`.
+- Tracking loosens as text gets smaller: −6% at display sizes, about −2% at 16–20px, near 0 at 14px and below. All-caps kickers stay at +8%.
 
 ---
 
@@ -85,7 +87,7 @@ The visual language favors soft but controlled geometry:
 
 ## Layout
 
-Use thin route files under `src/app/` that compose section components from `src/components/`.
+Use thin route files under `src/app/` that compose section components from `src/components/`. Wrap page content in `Container` instead of repeating `mx-auto px-6 md:px-10` and a `maxWidth` style.
 
 Preferred page rhythm:
 
@@ -125,6 +127,13 @@ Use the libraries already present:
 - OGL only where the existing Aurora/WebGL treatment is appropriate.
 
 Keep animation purposeful and restrained. Prefer existing helpers (`SplitText`, `AnimatedContent`, `Aurora`, `GridMotion`) before adding new primitives.
+
+Scroll reveals:
+
+- Use `Reveal` (fade and a 16px rise, once) for sections and cards, and `WordRise` for Visby headings. Do not put `WordRise` on Instrument Serif text: its mask clips the italic swashes.
+- Both are CSS transitions started by an IntersectionObserver. Keep GSAP for sequences and scroll-linked work.
+- The hidden start state applies only under `html.js`, so content stays visible without JavaScript. `prefers-reduced-motion` shows everything at once.
+- Durations and easing come from `--motion-enter` and `--ease-out`.
 
 ---
 

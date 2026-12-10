@@ -82,7 +82,7 @@ export function CountStat({ number, label }: CountStatProps) {
         ref={ref}
         role="img"
         aria-label={number}
-        className="leading-none tracking-tight"
+        className="leading-none tabular-nums"
         style={{
           fontFamily: "var(--font-heading)",
           fontSize: "clamp(72px, 9vw, 128px)",

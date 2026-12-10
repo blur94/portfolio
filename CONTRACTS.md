@@ -31,3 +31,36 @@ the "Visit project" affordance and the "Login required" hint.
 - `liveUrlGated` is optional and only meaningful when `liveUrl` is set. When `true`,
   the UI shows a "Login required" hint next to the link.
 - A non-live work (`isLive: false`) has no `liveUrl`.
+
+---
+
+## Work cover crop
+
+**Defined in:** `src/lib/works.ts` (`CoverCrop` and `Work.coverCrop`)
+**Status:** materialized in code (TypeScript is the source of truth)
+
+```ts
+type CoverCrop = {
+  imageWidth: number;  // the cover file's own size, in pixels
+  imageHeight: number;
+  x: number;           // screenshot rectangle inside the file, below the browser bar
+  y: number;
+  width: number;
+  height: number;
+};
+
+type Work = {
+  // ...existing fields
+  coverImage: string;
+  coverCrop?: CoverCrop;
+};
+```
+
+**Producer:** the works data. Set it on covers exported as a browser window on a padded transparent canvas.
+**Consumer:** `src/components/CoverImage.tsx`, used by `ProjectCard` and the Home about teaser. It scales and positions the image so the rectangle fills a frame of a given aspect ratio.
+
+**Rules:**
+- Leave `coverCrop` out for full-bleed covers (Gazettes, LegiPro, FarmGrow, RAIA, Veriv Africa). `CoverImage` then uses `object-cover object-top`.
+- Measure the rectangle from the image, don't guess it. The current values exclude the 52px browser bar and 12px at the bottom, so the window's rounded corners never show.
+- When a cover is re-exported full-bleed, delete its `coverCrop` in the same change.
+- Case-study pages and Open Graph images still use the whole `coverImage`.

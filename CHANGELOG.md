@@ -7,6 +7,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### 2026-12-09: Home and Works polish (phase 1)
+
+- Added fluid section headings, size-scaled tracking and motion tokens to `DESIGN.md`, with a summary in `STYLE.md`.
+- Added `Reveal` (fade and 16px rise) and `WordRise` (word-by-word rise for Visby headings). They are CSS transitions started by an IntersectionObserver. The hidden state applies only under `html.js`, which the pre-paint script in `layout.tsx` now sets, and `prefers-reduced-motion` shows everything at once.
+- Added `SectionHeader` (hairline rule, kicker, two-tone fluid heading, optional description or action), `Container` and the shared `CTASection`.
+- Added an `arrow` variant to `Button`: a lime pill ending in a dark arrow dot that turns 45° on hover and focus, with a lime offset focus ring. Used for the primary CTAs on Home and in `CTASection`.
+- Rebuilt `ProjectCard`: `next/image` with scaled `sizes`, an edge-to-edge 16:9 screenshot, a lift, image scale and lime arrow on hover and focus, and one meta line (role, year, a lime dot for Live) instead of four chips.
+- Added `CoverImage` and an optional `coverCrop` on each work, so padded covers show only the screenshot below the browser bar. Full-bleed covers (Gazettes, LegiPro, and FarmGrow, RAIA and Veriv Africa, which were re-exported during this work) use `object-cover`.
+- Home: section headers for Selected work and About, scroll reveals, ruled stat columns with tabular numerals, the about image cropped to the RAIA screenshot, and a closing CTA (Visby heading) above the footer.
+- Works: fixed the heading and grid not lining up on wide screens (the inner `maxWidth` was not centred), moved the grid to the new card, and replaced the inline CTA with `CTASection`.
+- Re-exported the Qatapolt, Helium ID, re:current and Workstat covers full-bleed at 2880x1800, alongside FarmGrow, RAIA and Veriv Africa, and removed their `coverCrop` entries. Prune and Reunitar keep their padded covers and crops.
+- Renamed the Paystat entry to Workstat in `src/lib/works.ts`: title, client, slug (now `/works/workstat`) and cover path.
+
 ### 2026-11-04: RAIA dates
 
 - Changed the Responsible AI Africa row on About from "Feb 2025 - Jul 2026" to "Feb 2025 - Present, per feature". The owner confirmed the engagement stays open for new features.

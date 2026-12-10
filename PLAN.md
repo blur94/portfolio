@@ -32,6 +32,15 @@ Keep this lean. Remove completed work. Focus on active execution only.
 
 ---
 
+## Eleven-inspired Polish
+
+Branch `feat/eleven-inspired-polish`. Phase 1 (Home and Works) is implemented and not yet committed or reviewed by the owner.
+
+- Next phases: Nav, Footer, case-study pages, About and Contact. `CTASection` is meant to sit above the footer on every page, but only Home and Works use it so far.
+- Re-export padded project covers full-bleed, then delete their `coverCrop` entries.
+
+---
+
 ## Career Improvements Follow-up
 
 Waiting on owner input. Spec: `docs/portfolio-career-improvement-agent-spec.md` (local only). LinkedIn and CV changes are out of scope for this repo, and drafts live in a private review doc. Owner questions also live in that doc rather than a `questions-for-owner.md`, because this repo is public.
