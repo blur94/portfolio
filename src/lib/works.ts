@@ -806,7 +806,6 @@ return await action();`,
     ],
     isLive: false,
     coverImage: "/projects/reunitar/cover.png",
-    coverCrop: { imageWidth: 1920, imageHeight: 1440, x: 240, y: 388, width: 1440, height: 704 },
     context:
       "Lost-and-found at a big convention is a logistics problem, with thousands of items, rotating volunteer staff, anxious attendees, and unreliable venue Wi-Fi. Reunitar gives staff one operations workspace that keeps running offline and matches found items to missing reports by meaning. Supervisors also get coverage alerts and post-event reporting.",
     constraints: [

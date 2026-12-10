@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added `CoverImage` and an optional `coverCrop` on each work, so padded covers show only the screenshot below the browser bar. Full-bleed covers (Gazettes, LegiPro, and FarmGrow, RAIA and Veriv Africa, which were re-exported during this work) use `object-cover`.
 - Home: section headers for Selected work and About, scroll reveals, ruled stat columns with tabular numerals, the about image cropped to the RAIA screenshot, and a closing CTA (Visby heading) above the footer.
 - Works: fixed the heading and grid not lining up on wide screens (the inner `maxWidth` was not centred), moved the grid to the new card, and replaced the inline CTA with `CTASection`.
-- Re-exported the Qatapolt, Helium ID, re:current and Workstat covers full-bleed at 2880x1800, alongside FarmGrow, RAIA and Veriv Africa, and removed their `coverCrop` entries. Prune and Reunitar keep their padded covers and crops.
+- Re-exported the Qatapolt, Helium ID, re:current, Workstat and Reunitar covers full-bleed at 2880x1800, alongside FarmGrow, RAIA and Veriv Africa, and removed their `coverCrop` entries. Only Prune keeps its padded cover and crop.
 - Renamed the Paystat entry to Workstat in `src/lib/works.ts`: title, client, slug (now `/works/workstat`) and cover path. Moved the cover to `public/projects/workstat/`, changed `liveUrl` to `https://workstat.app` with `liveUrlGated: true` (sign-up required, so the project page shows "Login required"), and updated the About page and `docs/content-inventory.md` to match.
 - Added a permanent redirect from `/works/paystat` to `/works/workstat` in `next.config.js`, so old links to the case study keep working.
 
