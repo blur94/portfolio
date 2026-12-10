@@ -7,6 +7,73 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+## [2.3] - 2026-12-10
+
+### 2026-12-10: Contact notification email
+
+- Redesigned `ContactFormNotification`, the email sent to hello@gileadodo.com when the contact form is submitted, to match the site: black sheet, hairline rules, one lime "Reply to …" button. The heading reads the form's sentence back ("Sarah Johnson from Example Ltd would like to talk about contract work."), the message sits beside a lime rule, and From, Email, Company and Topic are ruled rows.
+- Removed the old amber palette, the repeated Subject row, the "Software Developer" line, the phone number and the six social links. The inbox preview line is now the start of the message.
+- Dropped the unused `subject` prop from the template; the email subject itself is unchanged.
+- Removed the unused `/api/send-email` route. Nothing called it, and it let anyone POST a message to the inbox with no rate limit. The contact form uses the `sendContactEmail` server action.
+
+### 2026-12-10: Contact page (phase 5)
+
+- Reworked `src/app/contact/page.tsx` to match About: a left-aligned masthead (Kicker, serif `h1` "Let's talk.", lede) with the contact details below it as label-left ruled rows (Open to, Email, Calendar, Timezone). Removed `AvailabilityCard`, whose content moved into those rows, and its lime status dot.
+- The form section keeps the `#contact-form` anchor. Its heading sits in a sticky left column on desktop, and the form is on the right.
+- `ContactForm` is now a sentence: "Hi Gilead, I'm [name] from [company, optional]. I'd like to talk about [topic]. You can reach me at [email]." It is followed by a labelled message textarea with a hint, and an `arrow` submit button on its own row. Topics are contract work, a full-time role, or something else. Inline fields are native inputs and a native `<select>`, each with its own visually hidden label. They grow with their content through `field-sizing: content`, with a `size` fallback, and wrap inside the column at 375px.
+- Errors for the inline fields show under the sentence, in field order, inside a polite live region. Each one is tied to its field with `aria-describedby`. Submitting with errors moves focus to the first invalid field. After a send, focus moves to the "Message sent." heading, and "Write another message" returns it to the name field.
+- `sendContactEmail` now takes `FormData` and the form passes it as `action`, so the form works without JavaScript. Before, it fell back to a GET with the visitor's details in the URL. Invalid input returns per-field errors and the submitted values, so a page rendered without JavaScript shows them. The schema adds `company` (optional, up to 100 characters) and `topic`. Error messages now name their field. The email subject and template include the topic and company.
+- Fields show a 2px outline on keyboard focus, as well as the border change. Each field also sets `outline-solid`, because Tailwind v4's `outline-none` would otherwise cancel `focus-visible:outline-2`.
+
+### 2026-12-10: Works index and Home film strip (phase 6)
+
+- `/works` shows the first three works (the same as Home's Selected Work) as cards, then the other eight as a ruled index in a new `WorksIndex`. Each row is one link: number (04–11), Visby title, descriptor, category and year, a Live dot, and an arrow that turns 45° and goes lime on hover or focus. With a fine pointer the cover fades in as a 128px thumbnail on hover or focus; on touch screens the thumbnail always shows. It is all CSS, so the list works without JavaScript.
+- Home has a new `FilmStrip` between the stats row and the About teaser: seven covers (works not shown as cards, minus Raia, whose cover the About teaser uses) in a natively scrollable row with snap. The first frame lines up with the page container and the strip runs to the window edge. Each frame links to its case study, named by the project title, with a title and category · year caption. From 768px, step buttons move one frame and disable at each end. They need JavaScript and are hidden without it.
+- Covers load lazily through `CoverImage` with matching `sizes`. None is above the fold. Chrome's lazy-load margin fetches the first three frames early, about 40KB of WebP at 1440px.
+- The film strip's scrollbar is thin and uses `--border-default` on a transparent track, so it is no longer a heavy white bar in dark mode.
+- Fixed case-study Outcome numbers running into the column divider (Veriv Africa's "02/2024" at about 1065px). `CountStat variant="column"` now sizes its number to the outcome row (`clamp(32px, 6cqi, 56px)`, with the grid as `@container`) instead of the viewport, so every number in a row matches and keeps clear of the divider at every width.
+
+### 2026-12-10: About page (phase 4)
+
+- Reworked `src/app/about/page.tsx` to match Home and the case-study pages. The masthead (Kicker, serif `h1`, lede) is left-aligned in a `Container`, with the lede capped at 60ch instead of centred under a left-aligned heading, and uses the same CSS-only entrance.
+- "What I work on", "How I work" and "How I think about the work" are label-left ruled sections: a hairline rule, the Visby `h2` in a sticky left column on desktop, and the text on the right, with no grey boxes. Each section's first paragraph is a larger lead. The lead of the last section is the page's single `ScrollStatement`.
+- Experience has its kicker and heading in a sticky left column, with ruled rows on the right: period, role (`h3`), organisation, relationship and bullets. The period sits beside the role from 1280px and above it below that. A new `ExperienceTimeline` marks the row crossing 40% of the viewport, and that row (or the hovered one) gets a full-width top rule and a full-strength period. Without JavaScript every row shows at full strength.
+- `Reveal` and `WordRise` run on section entry. Removed `dangerouslySetInnerHTML` (the strings have no markup) and moved small Visby text to the size-scaled tracking in `DESIGN.md`. No wording, date or label changed.
+
+### 2026-12-10: Nav, footer and closing CTA (phase 3)
+
+- Rebuilt `Nav` after the Eleven Energy site. At the top of the page it is a quiet bar as wide as the page container. After 24px of scroll it condenses into a centred glass capsule exactly as wide as the content, and stays stuck to the top. A sentinel IntersectionObserver drives the change, and the header keeps a fixed height so nothing shifts. The transition is off under `prefers-reduced-motion`.
+- The active page carries `aria-current="page"` and a lime dot (`bg-primary`, so it stays visible in light mode). On mobile the wordmark stays on one line in the 375px capsule, and the menu sheet marks the active page the same way.
+- Fixed keyboard focus outlines on nav and footer links, the theme toggle and the menu button. Tailwind v4's `outline-none` had left them at `outline-style: none`. They are now near-black in light mode and lime in dark.
+- Fixed the nav not sticking: the layout wrapper used `overflow-x-hidden`, which made it the scroll container. It now uses `overflow-x-clip`.
+- "View selected work" shows in the nav from 1024px. Below that the capsule has no room for it, and the Work link goes to the same page; the mobile sheet still has it.
+- Rebuilt `Footer` as a rounded sheet under the CTA: logo and descriptor, a Pages column, an Elsewhere column with social icons, and the credit row.
+- `CTASection` now closes About and Writing as well. Contact has none, because the CTA points at its own form.
+
+### 2026-12-10: Case-study pages (phase 2)
+
+- Reworked `src/app/works/[slug]/page.tsx` after the Eleven Energy solutions page. The masthead has the category kicker and serif title on the left and the overview on the right, split into short paragraphs at sentence ends (no wording changed) and capped at 60ch, with an `arrow` Visit button and the "Login required" hint where the link is gated.
+- Key facts (role, client, engagement, year, category, status, stack) now sit in a ruled row under the masthead with small-text tracking per `DESIGN.md`.
+- The cover fills a 16:10 frame edge to edge through `CoverImage`, so `coverCrop` applies, replacing the letterboxed 4:3 figure.
+- Body sections use a new label-left `CaseSection`: hairline rule, a 01 / 06 counter and Visby `h2` in a sticky left column, content on the right. No grey boxes. Process steps are numbered with their screenshots at full container width and code aligned to the content column. Outcomes are ruled stat columns (new `variant="column"` on `CountStat`, same count-up).
+- Process screenshots reserve their aspect ratio and are capped at 88svh tall. Five padded mocks (Prune customer, Helium ID light, RAIA countries, admin and light) get a measured `trim`, so only the mock shows, not the empty canvas.
+- Previous and next projects are now cards with title and descriptor, followed by the shared `CTASection`. Reveals and word rises run on section entry only.
+
+### 2026-12-09: Home and Works polish (phase 1)
+
+- Added fluid section headings, size-scaled tracking and motion tokens to `DESIGN.md`, with a summary in `STYLE.md`.
+- Added `Reveal` (fade and 16px rise) and `WordRise` (word-by-word rise for Visby headings). They are CSS transitions started by an IntersectionObserver. The hidden state applies only under `html.js`, which the pre-paint script in `layout.tsx` now sets, and `prefers-reduced-motion` shows everything at once.
+- Added `SectionHeader` (hairline rule, kicker, two-tone fluid heading, optional description or action), `Container` and the shared `CTASection`.
+- Added an `arrow` variant to `Button`: a lime pill ending in a dark arrow dot that turns 45° on hover and focus, with a lime offset focus ring. Used for the primary CTAs on Home and in `CTASection`.
+- Rebuilt `ProjectCard`: `next/image` with scaled `sizes`, an edge-to-edge 16:9 screenshot, a lift, image scale and lime arrow on hover and focus, and one meta line (role, year, a lime dot for Live) instead of four chips.
+- Added `CoverImage` and an optional `coverCrop` on each work, so padded covers show only the screenshot below the browser bar. Full-bleed covers (Gazettes, LegiPro, and FarmGrow, RAIA and Veriv Africa, which were re-exported during this work) use `object-cover`.
+- Home: section headers for Selected work and About, scroll reveals, ruled stat columns with tabular numerals, the about image cropped to the RAIA screenshot, and a closing CTA (Visby heading) above the footer.
+- Works: fixed the heading and grid not lining up on wide screens (the inner `maxWidth` was not centred), moved the grid to the new card, and replaced the inline CTA with `CTASection`.
+- Re-exported the Qatapolt, Helium ID, re:current, Workstat and Reunitar covers full-bleed at 2880x1800, alongside FarmGrow, RAIA and Veriv Africa, and removed their `coverCrop` entries. Only Prune keeps its padded cover and crop.
+- Renamed the Paystat entry to Workstat in `src/lib/works.ts`: title, client, slug (now `/works/workstat`) and cover path. Moved the cover to `public/projects/workstat/`, changed `liveUrl` to `https://workstat.app` with `liveUrlGated: true` (sign-up required, so the project page shows "Login required"), and updated the About page and `docs/content-inventory.md` to match.
+- Added a permanent redirect from `/works/paystat` to `/works/workstat` in `next.config.js`, so old links to the case study keep working.
+- Added `ScrollStatement`, a paragraph whose words brighten in turn as it scrolls through view (GSAP ScrollTrigger, adapted from React Bits' Scroll Reveal). Home uses it for the first About paragraph. The text is full strength without JavaScript and under reduced motion.
+
 ### 2026-11-04: RAIA dates
 
 - Changed the Responsible AI Africa row on About from "Feb 2025 - Jul 2026" to "Feb 2025 - Present, per feature". The owner confirmed the engagement stays open for new features.
@@ -70,7 +137,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Moved the Prune dashboard into the hero in place of Veriv Africa.
 - Corrected Veriv Africa to 10 thematic areas, and labelled FarmGrow's 15s as an estimate.
 - Changed "operator" to "landlord" throughout the re:current case study, and removed "operator" from the rest of the site at the owner's request.
-- Added confirmed engagement types to every project: Paystat, re:current and Helium ID built under C80, Veriv Africa and Qatapolt as contract work, FarmGrow and Reunitar as personal projects. Added a contract row on About.
+- Added confirmed engagement types to every project: Workstat (then Paystat), re:current and Helium ID built under C80, Veriv Africa and Qatapolt as contract work, FarmGrow and Reunitar as personal projects. Added a contract row on About.
 - Made `client` optional, so personal projects don't list themselves as a client.
 
 ### 2026-11-03: Hero image and contact form
@@ -141,7 +208,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 **Rework cycles:** None — both phases passed first-pass QA.
 
 **Phase summaries:**
-- Phase 1: Populated `liveUrl` on every live entry in `src/lib/works.ts` — 6 public (verivafrica, recurrent, raia, farmgrow, heliumid, paystat) and 2 gated with `liveUrlGated: true` (qatapolt, prune). `reunitar` (`isLive: false`) left without a `liveUrl`. No live-link fields touched beyond the contract.
+- Phase 1: Populated `liveUrl` on every live entry in `src/lib/works.ts` — 6 public (verivafrica, recurrent, raia, farmgrow, heliumid, workstat, then called paystat) and 2 gated with `liveUrlGated: true` (qatapolt, prune). `reunitar` (`isLive: false`) left without a `liveUrl`. No live-link fields touched beyond the contract.
 - Phase 2: Added a "Visit project ↗" affordance to `src/app/works/[slug]/page.tsx`. Hero renders a shadcn `Button` via `render={<a target="_blank" rel="noreferrer" />}` + `nativeButton={false}` with a lucide `ArrowUpRight`; masthead Status row links to `liveUrl` with an `ArrowUpRight` indicator (plain text otherwise). Gated works show a "Login required" hint in both spots. `KeyValue` extended with optional `href` / `gated`.
 
 **QA verdict: APPROVED** — all Phase 1 and Phase 2 acceptance criteria met. Independent `pnpm lint` and `pnpm build` both pass with zero errors; no `asChild` usage in source; no stray inline colors introduced by the visit-link UI.

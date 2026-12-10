@@ -87,8 +87,10 @@ export const viewport: Viewport = {
 
 // Inline script that runs before first paint to prevent theme flash.
 // Reads localStorage "theme", falls back to system preference, applies
-// data-theme + .dark class on <html> synchronously.
+// data-theme + .dark class on <html> synchronously. It also adds the "js"
+// class that scroll reveals key their hidden start state on.
 const themeInitScript = `(function(){
+  document.documentElement.classList.add('js');
   var t = localStorage.getItem('theme');
   if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   document.documentElement.setAttribute('data-theme', t);
@@ -122,7 +124,7 @@ export default function RootLayout({
             backgroundSize: "128px 128px",
           }}
         />
-        <div className="flex min-h-screen flex-col overflow-x-hidden">
+        <div className="flex min-h-screen flex-col overflow-x-clip">
           <Nav />
           <main className="flex min-h-0 flex-1 flex-col">{children}</main>
           <Footer />

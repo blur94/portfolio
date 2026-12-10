@@ -7,6 +7,12 @@ const nextConfig = {
   images: {
     qualities: [75, 90],
   },
+  async redirects() {
+    return [
+      // Paystat was renamed to Workstat; keep old case-study links working.
+      { source: '/works/paystat', destination: '/works/workstat', permanent: true },
+    ]
+  },
 }
 
 module.exports = nextConfig

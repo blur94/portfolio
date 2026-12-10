@@ -37,7 +37,6 @@ src/
     utils.ts             # cn() utility (clsx + tailwind-merge)
   pages/
     api/
-      send-email.ts      # Resend email API route (active)
       hello.ts           # Default Next.js hello route
 public/                  # Static assets
 ```
@@ -70,7 +69,7 @@ pnpm lint     # Run ESLint
 
 ## Email Flow
 
-Contact form (`/contact`) → `POST /api/send-email` → Resend → `odogilead@gmail.com`
+Contact form (`/contact`) → `sendContactEmail` server action (`src/app/contact/actions.ts`) → Resend → `hello@gileadodo.com`
 
 - Sender address: `info@gileadodo.xyz`
-- Email template is an inline HTML string in `send-email.ts`
+- Email template is the React Email component `src/components/ContactFormNotification.tsx`

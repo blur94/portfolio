@@ -1,10 +1,11 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { Container } from "@/components/Container";
+import { CTASection } from "@/components/CTASection";
 import { ProjectCard } from "@/components/ProjectCard";
+import { Reveal } from "@/components/Reveal";
+import { WorksIndex } from "@/components/WorksIndex";
 import { sharedOpenGraph } from "@/lib/site";
 import { works } from "@/lib/works";
+import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "Works",
@@ -21,88 +22,65 @@ export const metadata = {
 };
 
 export default function Works() {
-  const rows = Array.from({ length: Math.ceil(works.length / 3) }, (_, index) =>
-    works.slice(index * 3, index * 3 + 3)
-  );
+  // The same three as Home's Selected Work, as cards; the rest as index rows.
+  const featured = works.slice(0, 3);
+  const rest = works.slice(3);
 
   return (
     <>
-      <section className="mx-auto px-6 pb-24 pt-20 md:px-12">
-        <div style={{ maxWidth: "var(--container-max)" }}>
-          <p
-            className="mb-6 text-[32px] font-semibold tracking-[-0.06em]"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--text-muted)" }}
-          >
+      {/* CSS-only entrance (tw-animate-css): it runs without JS and does not wait for hydration. */}
+      <section className="pt-20 pb-20 md:pb-24">
+        <Container className="animate-in duration-700 ease-(--ease-out) fade-in slide-in-from-bottom-4 motion-reduce:animate-none">
+          <p className="mb-6 font-heading text-[32px] font-semibold tracking-[-0.05em] text-(--text-muted)">
             Work
           </p>
-          <h1
-            className="mb-8 max-w-[16ch] leading-[0.98] tracking-[-0.06em]"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(56px, 7vw, 96px)",
-              color: "var(--text-primary)",
-            }}
-          >
-            <span style={{ color: "var(--text-display-dim)" }}>A few of the things </span>
+          <h1 className="mb-8 max-w-[16ch] font-display text-[clamp(56px,7vw,96px)] leading-[0.98] tracking-[-0.06em] text-(--text-primary) italic">
+            <span className="text-(--text-display-dim)">A few of the things </span>
             I&rsquo;ve built.
           </h1>
-          <p
-            className="text-[22px] leading-[1.4] tracking-[-0.03em]"
-            style={{ color: "var(--text-muted)" }}
-          >
+          <p className="text-lg leading-[1.4] tracking-[-0.02em] text-(--text-muted) md:text-[22px]">
             Selected, not exhaustive. Each entry links to a short case study.
           </p>
-        </div>
+        </Container>
       </section>
 
-      <section className="mx-auto px-6 pb-[120px] md:px-12">
-        <h2 className="sr-only">Projects</h2>
-        <div className="flex flex-col" style={{ maxWidth: "var(--container-max)" }}>
-          {rows.map((row, rowIndex) => (
-            <div
-              key={rowIndex}
-              className="grid items-start gap-8 md:grid-cols-3"
-              style={{ marginTop: rowIndex === 0 ? 0 : 64 }}
-            >
-              {row.map((work, index) => (
-                <div
-                  key={work.slug}
-                  className={(rowIndex + index) % 2 === 1 ? "md:mt-16" : undefined}
-                >
-                  <ProjectCard work={work} />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t" style={{ borderColor: "var(--border-faint)" }}>
-        <div
-          className="mx-auto flex flex-wrap items-center justify-between gap-8 px-6 py-24 md:px-12"
-          style={{ maxWidth: "var(--container-max)" }}
-        >
-          <h2
-            className="max-w-[20ch] leading-none tracking-[-0.06em]"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(40px, 4.5vw, 56px)",
-              color: "var(--text-primary)",
-            }}
-          >
-            <span style={{ color: "var(--text-display-dim)" }}>Want to talk about </span>
-            yours?
+      <section aria-labelledby="featured-heading" className="pb-20 md:pb-24">
+        <Container>
+          <h2 id="featured-heading" className="sr-only">
+            Featured projects
           </h2>
-          <Button
-            render={<Link href="/contact#contact-form" />}
-            nativeButton={false}
-            className="inline-flex h-12 items-center gap-2 px-7 text-base"
-          >
-            Send a message
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Button>
-        </div>
+          <div className="grid items-start gap-x-8 gap-y-14 border-t border-(--border-faint) pt-12 md:grid-cols-3 md:pt-16">
+            {featured.map((work, index) => (
+              <Reveal
+                key={work.slug}
+                delay={index * 80}
+                className={cn(index % 2 === 1 && "md:mt-16")}
+              >
+                <ProjectCard work={work} priority />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
       </section>
+
+      <section aria-labelledby="index-heading" className="pb-28 md:pb-32">
+        <Container>
+          <Reveal className="mb-6 flex items-end justify-between gap-6 md:mb-8">
+            <h2
+              id="index-heading"
+              className="text-[clamp(26px,2.4vw,32px)] leading-[1.1] font-semibold tracking-[-0.04em] text-(--text-primary)"
+            >
+              More projects
+            </h2>
+            <p className="font-heading text-sm font-medium tracking-normal text-(--text-tertiary) tabular-nums">
+              {String(rest.length).padStart(2, "0")} projects
+            </p>
+          </Reveal>
+          <WorksIndex works={rest} startAt={featured.length + 1} />
+        </Container>
+      </section>
+
+      <CTASection />
     </>
   );
 }

@@ -8,14 +8,14 @@ Maps each public route to the source that edits it, and records the status of ev
 |---|---|---|
 | `/` | `src/app/page.tsx`, `src/components/StaggeredGrid.tsx`, `CountStat.tsx`, `BrowserFrame.tsx`, `Marquee.tsx` | Selected work is the first three entries in `src/lib/works.ts`. The hero image is `public/projects/prune/hero.png`, cropped from the Prune cover |
 | `/works` | `src/app/works/page.tsx`, `src/components/ProjectCard.tsx` | Order follows the `works` array |
-| `/works/[slug]` | `src/app/works/[slug]/page.tsx`, `src/lib/works.ts` | Slugs, in order: `prune`, `recurrent`, `heliumid`, `gazettes`, `legipro`, `paystat`, `raia`, `verivafrica`, `qatapolt`, `farmgrow`, `reunitar` |
+| `/works/[slug]` | `src/app/works/[slug]/page.tsx`, `src/lib/works.ts` | Slugs, in order: `prune`, `recurrent`, `heliumid`, `gazettes`, `legipro`, `workstat`, `raia`, `verivafrica`, `qatapolt`, `farmgrow`, `reunitar` |
 | `/about` | `src/app/about/page.tsx` | Bio and the experience timeline are local arrays in this file |
 | `/contact` | `src/app/contact/page.tsx`, `layout.tsx`, `actions.ts`, `src/lib/contact-schema.ts`, `src/components/AvailabilityCard.tsx`, `ContactForm.tsx` | The form sends through Resend and needs `RESEND_API_KEY` |
 | `/writing` | `src/app/writing/page.tsx` | Placeholder in the nav. Out of the sitemap and `noindex` until there is an article |
 | `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | The canonical host is the apex `https://gileadodo.com`, because www redirects there |
 | Social preview | `src/app/opengraph-image.tsx`, `generateMetadata` in `works/[slug]/page.tsx` | Case studies use their cover image |
 | Shared chrome | `src/components/Nav.tsx`, `Footer.tsx`, `src/app/layout.tsx` | Footer holds the social links. Layout holds the default metadata |
-| Unused | `src/app/api/hello/route.ts`, `src/app/api/send-email/route.ts` | Template route and an API route the form doesn't call |
+| Unused | `src/app/api/hello/route.ts` | Template route |
 
 ## Engagement types
 
@@ -24,7 +24,7 @@ Confirmed by the owner on 2026-11-03.
 | Project | Engagement |
 |---|---|
 | Prune Payments | Client engagement via C80 Limited |
-| re:current, Helium ID, Gazettes, LegiPro, Paystat | Built under C80 Limited |
+| re:current, Helium ID, Gazettes, LegiPro, Workstat | Built under C80 Limited |
 | Responsible AI Africa | Independent contract, scoped by feature |
 | Veriv Africa, Qatapolt | Contract work |
 | FarmGrow, Reunitar | Personal project |
@@ -50,7 +50,7 @@ Confirmed by the owner on 2026-11-03.
 | LegiPro | 109 senators, 360 House members | Owner on 2026-11-03 |
 | LegiPro | Dates: liaison-web from Feb 2024, legipro-admin and nilds-auth from Apr 2024, monorepo on 2026-10-05 | Git history |
 | LegiPro | Live URL `https://legipro.nilds.gov.ng` (Liaison, production, behind a login) | Given by the owner on 2026-11-04, not checked from the build environment. Screenshots are from staging |
-| Paystat | 12 modules, 15+ countries for bank validation, 1 subdomain per tenant | Structural |
+| Workstat | 12 modules, 15+ countries for bank validation, 1 subdomain per tenant | Structural |
 | Raia | 54 countries | Confirmed by the owner: all 54 African countries are covered |
 | Raia | 7 initiatives, 5 directory categories | Structural |
 | Veriv Africa | Launch 02/2024 | Confirmed by the owner on 2026-11-03 |

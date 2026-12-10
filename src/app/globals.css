@@ -297,9 +297,69 @@
   display: block;
 }
 
-/* Full-viewport placeholder pages (e.g. /writing) center their content via
-   flex-1 and don't need the footer's standard top gap: dropping it lets the
-   nav + content + footer fit within the viewport without vertical scroll. */
-body:has([data-fit-viewport]) footer {
-  margin-top: 0;
+/* ── Scroll reveals ───────────────────────────────────────────────
+   The hidden start state applies only under html.js, which the pre-paint
+   script in layout.tsx sets, so content stays visible without JavaScript.
+   Reveal and WordRise add data-revealed when the element enters view.
+   Only opacity and transform change, so reveals never shift layout. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--motion-enter) var(--ease-out),
+    transform var(--motion-enter) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+.word-rise-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders inside the clipping mask */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word-rise-inner {
+  display: inline-block;
+}
+
+html.js [data-word-rise] .word-rise-inner {
+  transform: translateY(110%);
+  transition: transform var(--motion-enter) var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--word-index, 0) * 60ms);
+}
+
+html.js [data-word-rise][data-revealed] .word-rise-inner {
+  transform: none;
+}
+
+/* Failsafe: Reveal and WordRise add .reveal-ready to <html> when they mount.
+   If that never happens (a script error, a blocked chunk), show the content
+   after a few seconds instead of leaving it hidden. */
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js:not(.reveal-ready) [data-reveal],
+html.js:not(.reveal-ready) [data-word-rise] .word-rise-inner {
+  animation: reveal-failsafe 0s 4s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-word-rise] .word-rise-inner {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }

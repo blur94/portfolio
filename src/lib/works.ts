@@ -1,5 +1,16 @@
 export type WorkArtifact =
-  | { kind: "image"; src: string; width: number; height: number }
+  | {
+      kind: "image";
+      src: string;
+      width: number;
+      height: number;
+      /**
+       * Opaque area of a mock exported on a padded transparent canvas, in image
+       * pixels. The page shows only this rectangle. Measured, never guessed;
+       * delete it when the file is re-exported full-bleed. See CONTRACTS.md.
+       */
+      trim?: { x: number; y: number; width: number; height: number };
+    }
   | { kind: "code"; language: string; body: string };
 
 export type WorkProcessStep = {
@@ -12,6 +23,16 @@ export type WorkProcessStep = {
 export type WorkOutcome = {
   number: string;
   label: string;
+};
+
+/** Pixel rectangle inside a cover image, plus the image's own size. */
+export type CoverCrop = {
+  imageWidth: number;
+  imageHeight: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 };
 
 export type Work = {
@@ -38,6 +59,12 @@ export type Work = {
   /** True when liveUrl lands on a login wall (a gated app or admin). */
   liveUrlGated?: boolean;
   coverImage: string;
+  /**
+   * Where the screenshot sits inside coverImage, for covers exported as a browser
+   * window on a padded transparent canvas. The rectangle starts below the browser
+   * bar. Leave it out for full-bleed covers. See CONTRACTS.md.
+   */
+  coverCrop?: CoverCrop;
   context: string;
   constraints: string[];
   process: WorkProcessStep[];
@@ -64,6 +91,7 @@ export const works: Work[] = [
     liveUrl: "https://apas.prunepayments.net",
     liveUrlGated: true,
     coverImage: "/projects/prune/cover.png",
+    coverCrop: { imageWidth: 1920, imageHeight: 1440, x: 240, y: 353, width: 1440, height: 775 },
     context:
       "Businesses that want to offer banking features rarely want to become a bank. Prune provides account issuing, payouts, and transactions as a service, so a business can open multi-currency accounts and move money under its own brand. That requires two different apps, a self-serve dashboard for the business and an internal admin console where Prune vets and manages those businesses.",
     constraints: [
@@ -81,6 +109,7 @@ export const works: Work[] = [
           src: "/projects/prune/customer.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 301, width: 1440, height: 839 },
         },
       },
       {
@@ -200,6 +229,7 @@ export const works: Work[] = [
           src: "/projects/heliumid/light.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 335, width: 1440, height: 769 },
         },
       },
       {
@@ -417,23 +447,24 @@ packages/
       "When a request passes through four roles, the hardest bug is two screens disagreeing about whose turn it is. Putting that rule in one place fixed more than any single screen did. When I moved three apps into one repository, I kept history and runtime behaviour unchanged first and shared code second.",
   },
   {
-    slug: "paystat",
+    slug: "workstat",
     updatedAt: "2026-11-03",
-    title: "Paystat",
+    title: "Workstat",
     descriptor: "Multi-tenant payroll and HR platform.",
     overview:
-      "Paystat is a multi-tenant payroll and HR platform. Companies process payroll, manage employees and attendance, and run reports, each on its own branded subdomain. I built the frontend on Next.js with Mantine, AG Grid, and TanStack Query. It has 12 modules, including payroll, people, attendance, accounts, insights, integrations, workflows, and an AI assistant. I also built account number and IBAN validation for 15+ countries, and an AI-generated organogram on an editable React Flow canvas.",
+      "Workstat is a multi-tenant payroll and HR platform. Companies process payroll, manage employees and attendance, and run reports, each on its own branded subdomain. I built the frontend on Next.js with Mantine, AG Grid, and TanStack Query. It has 12 modules, including payroll, people, attendance, accounts, insights, integrations, workflows, and an AI assistant. I also built account number and IBAN validation for 15+ countries, and an AI-generated organogram on an editable React Flow canvas.",
     role: "Frontend",
-    client: "Paystat",
+    client: "Workstat",
     engagement: "Built under C80 Limited",
     year: "2024",
     category: "HR Tech",
     tags: ["Next.js", "TypeScript", "Mantine", "AG Grid", "React Flow"],
     isLive: true,
-    liveUrl: "https://paystat.dev",
-    coverImage: "/projects/paystat/cover.png",
+    liveUrl: "https://workstat.app",
+    liveUrlGated: true,
+    coverImage: "/projects/workstat/cover.png",
     context:
-      "Payroll spans countries, banking formats, and org structures that differ at every company. Paystat runs each company as a tenant on its own subdomain. It validates bank accounts and IBANs across 15+ countries' formats, generates and edits org charts, and exports payroll reports, so HR teams can pay people accurately and on time.",
+      "Payroll spans countries, banking formats, and org structures that differ at every company. Workstat runs each company as a tenant on its own subdomain. It validates bank accounts and IBANs across 15+ countries' formats, generates and edits org charts, and exports payroll reports, so HR teams can pay people accurately and on time.",
     constraints: [
       "Every company is its own tenant. Middleware resolves the subdomain, confirms the company exists, and validates the JWT before any page renders.",
       "Payroll pays people across borders, which needs bank-account and IBAN validation for 15+ countries' formats, including sort codes, routing numbers, and BSB.",
@@ -527,6 +558,7 @@ validateAccountNumber("12345678", "GB");                // 8-digit + sort code
           src: "/projects/raia/countries.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 151, width: 1440, height: 1138 },
         },
       },
       {
@@ -537,6 +569,7 @@ validateAccountNumber("12345678", "GB");                // 8-digit + sort code
           src: "/projects/raia/admin.png",
           width: 1920,
           height: 1440,
+          trim: { x: 240, y: 336, width: 1440, height: 768 },
         },
       },
       {
@@ -547,6 +580,7 @@ validateAccountNumber("12345678", "GB");                // 8-digit + sort code
           src: "/projects/raia/light.png",
           width: 1920,
           height: 1440,
+          trim: { x: 88, y: 237, width: 1744, height: 1064 },
         },
       },
     ],

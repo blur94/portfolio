@@ -32,6 +32,20 @@ Keep this lean. Remove completed work. Focus on active execution only.
 
 ---
 
+## Eleven-inspired Polish
+
+Branch `feat/eleven-inspired-polish`. Phase 1 (Home and Works) is implemented and not yet committed or reviewed by the owner.
+
+- Phase 2 (case-study pages) is implemented and not yet reviewed by the owner.
+- Phase 3 (Nav capsule, Footer sheet, `CTASection` on every page but Contact) is implemented and not yet reviewed by the owner.
+- Phase 4 (About: masthead, label-left sections, sticky experience timeline) is implemented and not yet reviewed by the owner.
+- Phase 6 (works index rows on `/works`, film strip on Home) is implemented and not yet reviewed by the owner.
+- Phase 5 (Contact: masthead with ruled contact rows, sentence form posted as FormData) is implemented and not yet reviewed by the owner. The success path is untested, because it sends a real email.
+- Re-export the padded process screenshots full-bleed (`prune/customer.png`, `heliumid/light.png`, `raia/countries.png`, `raia/admin.png`, `raia/light.png`), then delete their `trim` entries.
+- Re-export padded project covers full-bleed, then delete their `coverCrop` entries.
+
+---
+
 ## Career Improvements Follow-up
 
 Waiting on owner input. Spec: `docs/portfolio-career-improvement-agent-spec.md` (local only). LinkedIn and CV changes are out of scope for this repo, and drafts live in a private review doc. Owner questions also live in that doc rather than a `questions-for-owner.md`, because this repo is public.
@@ -47,7 +61,7 @@ Waiting on owner input. Spec: `docs/portfolio-career-improvement-agent-spec.md` 
 - Content validation script for required case-study fields, duplicate slugs and stale years (TECH-004)
 - First Writing article, then add it to the sitemap and remove `noindex`
 - Valid "Download CV" link once a canonical CV is published
-- Remove the template `/api/hello` route and the unused `/api/send-email` route
+- Remove the template `/api/hello` route
 - Spam protection on the contact form
 - PWA manifest and icons (already added per git history)
 - Blog / article section (referenced in typography scale; `/writing` ships a "Coming Soon" placeholder)

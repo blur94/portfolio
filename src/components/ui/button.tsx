@@ -1,5 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import { ArrowUpRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -18,6 +19,9 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // Lime pill that ends in a dark circular arrow dot; the dot turns 45° on hover/focus.
+        arrow:
+          "bg-primary font-heading font-semibold tracking-[-0.02em] text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.45)] hover:bg-primary/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       },
       size: {
         default:
@@ -29,6 +33,7 @@ const buttonVariants = cva(
         "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",
         "icon-lg": "size-10",
+        arrow: "h-13 gap-4 pr-1.5 pl-6 text-[15px]",
       },
     },
     defaultVariants: {
@@ -41,15 +46,35 @@ const buttonVariants = cva(
 function Button({
   className,
   variant = "default",
-  size = "default",
+  size,
+  children,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  const isArrow = variant === "arrow"
+
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({
+          variant,
+          size: size ?? (isArrow ? "arrow" : "default"),
+          className,
+        })
+      )}
       {...props}
-    />
+    >
+      {children}
+      {isArrow && (
+        <span
+          data-slot="button-arrow"
+          aria-hidden="true"
+          className="grid size-10 place-items-center rounded-full bg-(--text-on-accent) text-primary transition-transform duration-300 ease-(--ease-out) group-hover/button:rotate-45 group-focus-visible/button:rotate-45 motion-reduce:transition-none"
+        >
+          <ArrowUpRight className="size-[18px]" />
+        </span>
+      )}
+    </ButtonPrimitive>
   )
 }
 

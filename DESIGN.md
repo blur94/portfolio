@@ -108,6 +108,28 @@ All 20 tokens below are live in Figma under the `Colors` variable collection (`D
 | `caption` | 14px | 500 | 16.8px | −0.84px (−6%) | left | Badges ("LIVE PROJECT", "2022 - PRESENT") |
 | `tag` | 12px | 500 | 14.4px | −0.72px (−6%) | left | Category tag ("FRONTEND") |
 
+#### Fluid section headings (added 2026-12-09)
+
+| Name | Size | Weight | Line Height | Letter Spacing | Usage |
+|------|-----:|--------|------------:|---------------:|-------|
+| `heading-section` | `clamp(36px, 4.2vw, 60px)` | 500–600 | 1.02 | −0.05em | `h2` in `SectionHeader`: the section opener on Home and Works |
+
+`heading-section` replaces the fixed 32px `heading-md` for section openers, so a section title keeps its weight under a 96px hero. A section title may be two-tone: the first clause in `text/primary`, the second in `text/display-dim`. `heading-md` stays for in-page sub-headings.
+
+#### Tracking scales with size (added 2026-12-09)
+
+The Figma file sets −6% on every size. That reads well at display sizes and badly on small Visby labels, so tracking now loosens as text gets smaller:
+
+| Size | Letter Spacing | Tailwind |
+|------|---------------:|----------|
+| ≥ 32px (display, stats, section headings) | −6% to −5% | `tracking-[-0.06em]` / `tracking-[-0.05em]` |
+| 21–31px (card titles, sub-headings) | −4% to −3% | `tracking-[-0.04em]` / `tracking-[-0.03em]` |
+| 16–20px (UI body, buttons, descriptors) | −2% | `tracking-[-0.02em]` |
+| ≤ 14px (captions, tags, meta) | 0 to −1% | `tracking-normal` / `tracking-[-0.01em]` |
+| All-caps labels (kickers) | +8% | `tracking-[0.08em]` |
+
+The table values above (−6% at 12–20px) are the original Figma export; follow this rule in code.
+
 #### Inter — Body
 
 | Name | Size | Weight | Line Height | Letter Spacing | Align | Usage |
@@ -159,6 +181,23 @@ All 20 tokens below are live in Figma under the `Colors` variable collection (`D
 
 ---
 
+## Motion (added 2026-12-09)
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--motion-fast` | 120ms | Colour and opacity changes on hover |
+| `--motion-base` | 200ms | Small state changes |
+| `--motion-enter` | 600ms | Scroll reveals, card lift and image scale |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Every entrance and hover transform |
+| `--ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Colour transitions |
+
+- **Reveal:** fade from 0 and rise 16px over `--motion-enter` with `--ease-out`. Siblings stagger by 80ms. Each element reveals once.
+- **Word rise:** Visby headings only. Each word rises from below a clipping mask. Instrument Serif headings use the plain fade, because the mask clips their italic swashes.
+- **Hover:** cards lift 4px and their image scales to 1.04. The arrow dot in an `arrow` button or card turns 45°.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, content shows at once and nothing moves.
+
+---
+
 ## Border Radius
 
 | Token | Value | Usage |
@@ -191,4 +230,4 @@ All icons sourced from Remix Icon (via Figma components):
 
 - The single registered style is a remote **Icon grid** layout grid (`fe206e9c...`).
 - Accent color `#f2fb7a` is used sparingly as a highlight — treat as a single brand accent.
-- Letter spacing values follow a consistent **−6% of font size** pattern across Visby CF and Instrument Serif; Inter uses the same ratio on most sizes.
+- Letter spacing values follow a consistent **−6% of font size** pattern across Visby CF and Instrument Serif; Inter uses the same ratio on most sizes. In code, small text loosens toward 0 as described in "Tracking scales with size".

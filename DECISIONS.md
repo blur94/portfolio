@@ -49,7 +49,7 @@ Only durable decisions belong here. Always record _why_ — not just what.
 **Date:** 2025-05 (migrated from nodemailer)
 **Decision:** Contact form email delivery via Resend SDK.
 **Reason:** Resend is simpler to configure for transactional email in serverless (Next.js API routes) than nodemailer. Migrated per git history.
-**Implications:** `RESEND_API_KEY` env var required. Email sending logic lives in `src/app/api/send-email/route.ts`.
+**Implications:** `RESEND_API_KEY` env var required. Email sending logic lives in the `sendContactEmail` server action in `src/app/contact/actions.ts`.
 
 ---
 
@@ -144,7 +144,7 @@ Only durable decisions belong here. Always record _why_ — not just what.
 **Date:** 2025-05-14
 **Decision:** The "Have a project in mind?" section is a single shared component used on every page above the footer.
 **Reason:** It appears identically on Home, Works, Works > View, and Contact in the Figma designs.
-**Implications:** Any copy/button changes need only be made in one place.
+**Implications:** Any copy/button changes need only be made in one place. It lives in `src/components/CTASection.tsx` (added 2026-12-09, with the wording from `/works`). Home and Works use it; the other pages adopt it in later polish phases.
 
 ---
 
@@ -210,6 +210,69 @@ Only durable decisions belong here. Always record _why_ — not just what.
 **Decision:** `siteUrl` and `sharedOpenGraph` in `src/lib/site.ts` are the single source for the canonical origin and shared social metadata. Each page sets its own `openGraph` title, description and URL.
 **Reason:** Pages that inherited the root `openGraph` shared as the homepage.
 **Implications:** Next.js replaces a parent's `openGraph` object, so a new page must spread `sharedOpenGraph` and set its own values.
+
+---
+
+### Scroll Reveals Use CSS and IntersectionObserver
+
+**Date:** 2026-12-09
+**Decision:** Simple scroll reveals (fade and rise, word rise on Visby headings) are CSS transitions toggled by an IntersectionObserver in the `Reveal` and `WordRise` client components. GSAP stays for timelines, sequences and scroll-linked animation. The hidden start state applies only when the pre-paint script in `layout.tsx` has added a `js` class to `<html>`, and `prefers-reduced-motion: reduce` shows everything at once.
+**Reason:** A one-off fade does not need GSAP in the client bundle. Gating the hidden state on `html.js` means crawlers and no-JS visitors always see the content, and the hidden state is applied before first paint, so nothing flashes or shifts.
+**Implications:** Reveals animate only `opacity` and `transform`, so they cause no layout shift. Do not use `WordRise` on Instrument Serif text, because its mask clips the italic swashes. New entrance effects should use these components before reaching for GSAP.
+
+---
+
+### Cover Crops Live in Work Data
+
+**Date:** 2026-12-09
+**Decision:** Covers exported as a browser window on a padded transparent canvas carry an optional `coverCrop` in `src/lib/works.ts`: the image size and the rectangle of the screenshot below the browser bar. `CoverImage` uses it to fill its frame with the screenshot. Full-bleed covers (Gazettes, LegiPro, and the re-exported FarmGrow, RAIA and Veriv Africa) leave it out and use `object-cover`.
+**Reason:** About 55% of the padded covers was empty canvas, so the UI looked tiny in cards. Cropping in code avoids re-exporting assets now, and the field can be dropped once covers are re-exported full-bleed.
+**Implications:** A new padded cover needs a `coverCrop`. Measure it from the image rather than guessing. See `CONTRACTS.md`.
+
+---
+
+### Case Studies Use Label-Left Sections
+
+**Date:** 2026-12-10
+**Decision:** Case-study body sections (`CaseSection` in `src/app/works/[slug]/page.tsx`) sit on a hairline rule with the section number and a Visby `h2` in a left column (sticky on desktop) and the content on the right, instead of grey boxes and centred headings. Process puts its steps below the heading at full width, so screenshots render as large as the container allows. Padded process screenshots carry an optional `trim` (the measured opaque rectangle) on their image artifact, rendered through `CoverImage`.
+**Reason:** Adapted from the Eleven Energy solutions page. The ruled two-column rhythm reads as one editorial document, and the 01 / 06 counter gives a long page a sense of position. About 40-60% of each padded mock was transparent canvas.
+**Implications:** Use `SectionHeader` for page-level openers and `CaseSection` for the long-form sections of a case study. Image artifacts reserve their aspect ratio and are capped at 88svh tall. Delete an artifact's `trim` when its file is re-exported full-bleed.
+
+---
+
+### CTASection Renders Per Page, Not in the Layout
+
+**Date:** 2026-12-10
+**Decision:** Each page renders `CTASection` itself, as the last element before the footer: Home, `/works`, About, Writing and the case-study page. Contact does not, because the CTA links to the contact form on that same page.
+**Reason:** The layout cannot leave Contact out without reading the pathname, which would mean a client component or a route group. Per-page instances stay server components and let a page drop or change its CTA.
+**Implications:** A new page adds `<CTASection />` at its end. The footer has no top margin, so it sits directly under the CTA.
+
+---
+
+### Nav Condenses Through a Sentinel Observer
+
+**Date:** 2026-12-10
+**Decision:** The nav is a bar at the top of the page, as wide as the page container (`--container-max`), so its contents line up with the page content. The capsule is exactly as wide as the content (container width less the 24px / 40px gutters). Once a 24px sentinel at the top of the document leaves the viewport, an IntersectionObserver sets `data-condensed` on the header and the bar turns into a centred glass capsule. The header keeps a fixed height in both states.
+**Reason:** An observer fires only when the threshold is crossed, so the nav does no work on each scroll event. A fixed header height means the change never shifts the page.
+**Implications:** Capsule styles are `group-data-condensed/nav:` variants in `Nav.tsx`. The active page is marked with a lime dot, and lime appears in the nav only for that state and the CTA.
+
+---
+
+### Horizontal Strips Scroll Natively; Hover Previews Are CSS-Only
+
+**Date:** 2026-12-10
+**Decision:** The Home `FilmStrip` is a native `overflow-x: auto` row with scroll snap, not a scroll-linked GSAP drift or an autoplay carousel. Step buttons are an extra for mouse users. They are shown only under `html.js` and from 768px. The `WorksIndex` cover preview is a fixed-size thumbnail inside the row, shown with `pointer-fine:` and `group-hover` / `group-focus-visible` variants, not an element that follows the pointer.
+**Reason:** A drift tied to vertical scroll fights the user's own horizontal scroll, and needs a separate reduced-motion and no-JS path. Native scroll already works without JavaScript, with the keyboard (a focused frame scrolls into view) and under reduced motion. A thumbnail in a reserved grid column cannot shift layout or be clipped, and needs no script.
+**Implications:** New horizontal galleries should reuse this pattern. Anything that needs JavaScript stays hidden until `html.js` is set. Touch screens get the static version: the index thumbnail always shows and the strip is swiped.
+
+---
+
+### Contact Form Is a Sentence With Native Fields, Posted as FormData
+
+**Date:** 2026-12-10
+**Decision:** The contact form is a Visby sentence with inline native fields (name, optional company, a `<select>` topic, email), then an ordinary labelled message textarea. Each inline field has its own visually hidden `<label>` beside it, not around it. `sendContactEmail` takes `FormData` and the form passes it as `action`, so the form posts to the server action before JavaScript loads. With JavaScript, `onSubmit` validates with Mantine, prevents the default and dispatches the same `FormData` in a transition.
+**Reason:** The owner asked how visitors would write their message in a sentence form. The sentence carries only the short facts, and free text stays in a normal box. Native inputs and a native `<select>` keep keyboard, screen-reader and mobile-picker behaviour without a custom listbox. Before this change the form had no `action`, so without JavaScript it sent a GET with the visitor's details in the URL.
+**Implications:** New contact fields go in `contactSchema`, `contactFields` and the email template together. Topic options must match work the site already describes. The server returns `fieldErrors` and the submitted `values`, so a page rendered without JavaScript shows the errors and refills the form. The plain stacked form is in git history (`src/components/ContactForm.tsx` at `5f5b376`) if the sentence form has to go.
 
 ---
 
